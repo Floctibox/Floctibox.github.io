@@ -47,4 +47,4 @@ Le workflow `.github/workflows/pages.yml` publie `dist/` quand `main` est mis à
 
 - Night Protocol : README, journal et historique du dépôt `NightProtocole` (distances de la créature, déroulement, commandes, 56 scénarios de test, répartition du travail). Aucun lien vers un site et aucune version téléchargeable n'y ont été trouvés le 22 décembre 2026.
 - Tonight's Sky : code du dépôt public.
-- RAG : projet en cours. Les notions citées viennent des notebooks `apprentissage-ia`.
+- Profil, parcours et RAG : notes personnelles et CV de Florian (décembre 2026).

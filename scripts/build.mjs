@@ -127,7 +127,7 @@ ${facts(t.hero.facts, 'facts')}
 <div class="wrap split">
 <div><p class="kind status">${t.next.status}</p><h2 id="next-title">${esc(t.next.title)}</h2><p class="lead">${esc(t.next.lead)}</p><p>${esc(t.next.text)}</p>
 <h3>${t.next.practiceTitle}</h3>${list(t.next.practice, 'chips')}</div>
-<div class="rag" role="img" aria-label="${esc(t.next.alt)}"><p class="ask">${esc(t.next.question)}</p><div class="pages">${[0, 1, 2, 3, 4].map(i => `<div${i === 3 ? ' class="hit"' : ''}><i></i><i></i><i></i><i></i><i></i>${i === 3 ? `<b>${t.next.found}</b>` : ''}</div>`).join('')}</div><div class="answer"><i></i><i></i><i></i><b>${t.next.answer}</b></div></div>
+<div class="rag" role="img" aria-label="${esc(t.next.alt)}"><div class="ask"><code>SELECT * FROM orders<br>WHERE customer_id = 42;</code><p>${esc(t.next.question)}</p></div><div class="pages">${[0, 1, 2, 3, 4].map(i => `<div${i === 3 ? ' class="hit"' : ''}><i></i><i></i><i></i><i></i><i></i>${i === 3 ? `<b>${t.next.found}</b>` : ''}</div>`).join('')}</div><div class="answer"><span>${t.next.before}</span><i></i><span>${t.next.after}</span><i></i><b>${t.next.answer}</b></div></div>
 </div>
 </section>
 

@@ -1,29 +1,70 @@
 {
   "meta": "Florian Moallic | Looking for an AI internship",
-  "description": "Engineering student at EPITA looking for an AI internship in Île-de-France, from September 2027 to January 2028. Three projects: OCR, Night Protocol and Tonight’s Sky.",
+  "description": "Engineering student at EPITA looking for an AI or ML engineering internship in San Francisco or the Paris area, from September 2027 to January 2028. Projects: OCR, Night Protocol, Tonight’s Sky and a RAG on PostgreSQL.",
   "skip": "Skip to content",
   "language": "Choose a language",
   "home": "Florian Moallic, home",
   "menu": "Main navigation",
-  "nav": { "work": "Projects", "skills": "Skills", "journey": "Background", "contact": "Contact" },
+  "nav": {
+    "work": "Projects",
+    "skills": "Skills",
+    "journey": "Background",
+    "contact": "Contact"
+  },
   "hero": {
     "who": "Florian Moallic, engineering student at EPITA",
     "title": "Looking for an AI internship.",
     "intro": "I like taking a hard problem apart until it works. I have built an image reader, a horror game and a guide to the night sky. Now I want to do that with AI, on a real team.",
-    "facts": [["When", "September 2027 to January 2028"], ["Where", "Île-de-France, France"], ["Fields", "Machine learning, AI engineering, LLMs, data"]],
+    "facts": [
+      [
+        "When",
+        "September 2027 to January 2028"
+      ],
+      [
+        "Where",
+        "San Francisco, or the Paris area"
+      ],
+      [
+        "Fields",
+        "AI engineering, machine learning, LLMs"
+      ]
+    ],
     "projects": "See my projects",
     "contact": "Contact me",
     "worlds": "Go to a project"
   },
-  "work": { "title": "Three projects, and what each one taught me.", "intro": "Different worlds, one method: understand, build, test, start again." },
-  "labels": { "mine": "What I did", "needed": "Skills it took", "gained": "What I came away with", "team": "Team project", "solo": "Solo project, built with AI assistance" },
+  "work": {
+    "title": "Three projects, and what each one taught me.",
+    "intro": "Different worlds, one method: understand, build, test, start again."
+  },
+  "labels": {
+    "mine": "What I did",
+    "needed": "Skills it took",
+    "gained": "What I came away with",
+    "team": "Team project",
+    "solo": "Solo project, built with AI assistance"
+  },
   "ocr": {
     "name": "OCR Project",
     "lead": "A photo of a word search goes in. The solved grid comes out.",
-    "mine": "I worked on recognising the cells and letters, in the grid and in the word list. I also took a smaller part in training the neural network.",
-    "needed": ["C", "Image processing", "Neural networks", "Character recognition"],
-    "gained": ["Turning raw pixels into data a program can use", "Seeing how a network learns to read, and where it gets it wrong", "Fitting my part into a chain where every step depends on the last"],
-    "stages": ["Image", "Cells", "Letters", "Solved"],
+    "mine": "In a team of four, I detected rows and columns from the share of black pixels, then cut out each letter for recognition. I also took a smaller part in training the neural network.",
+    "needed": [
+      "C",
+      "Image processing",
+      "Neural networks",
+      "Character recognition"
+    ],
+    "gained": [
+      "Turning raw pixels into data a program can use",
+      "Seeing how a network learns to read, and where it gets it wrong",
+      "Fitting my part into a chain where every step depends on the last"
+    ],
+    "stages": [
+      "Image",
+      "Cells",
+      "Letters",
+      "Solved"
+    ],
     "stagesLabel": "Steps of the recognition",
     "words": "Words to find",
     "hint": "Pick a word to find it in the grid.",
@@ -34,17 +75,36 @@
     "name": "Night Protocol",
     "lead": "A horror game set in our school. One to four players, one creature, one way out.",
     "mine": "I built most of the gameplay: movement, inventory, torch, keypad, circuit breaker and the barricaded exit.",
-    "needed": ["C#", "Unity 3D", "Gameplay programming", "Git in a team"],
-    "gained": ["Making many systems work together without breaking each other", "Testing a game automatically, not just by playing it", "Finishing: from first prototype to Windows installer"],
+    "needed": [
+      "C#",
+      "Unity 3D",
+      "Gameplay programming",
+      "Git in a team"
+    ],
+    "gained": [
+      "Making many systems work together without breaking each other",
+      "Testing a game automatically, not just by playing it",
+      "Finishing: from first prototype to Windows installer"
+    ],
     "enter": "Enter the campus",
     "alt": "Dark school corridor lit by a torch, with an exit door at the far end."
   },
   "sky": {
     "name": "Tonight’s Sky",
     "lead": "Tell it where you are. It tells you what is worth looking up for.",
-    "mine": "I connected weather, geolocation and astronomical calculations in one web app, with an interactive sky map, accounts and email reminders.",
-    "needed": ["JavaScript", "React", "REST APIs", "Node.js and MongoDB", "Geolocation"],
-    "gained": ["Combining several data sources into one clear answer", "Working with coordinates that change with place and time", "Directing AI assistants while staying in charge of the result"],
+    "mine": "I built it alone during my semester at San Francisco State University. It connects weather, light pollution, geolocation and astronomical calculations, with a sky map, accounts and email reminders.",
+    "needed": [
+      "JavaScript",
+      "React",
+      "REST APIs",
+      "Node.js and MongoDB",
+      "Geolocation"
+    ],
+    "gained": [
+      "Combining several data sources into one clear answer",
+      "Working with coordinates that change with place and time",
+      "Directing AI assistants while staying in charge of the result"
+    ],
     "repository": "See the code on GitHub",
     "cities": "Sky above",
     "locate": "My location",
@@ -57,36 +117,152 @@
     "percent": "%",
     "moonUp": "above the horizon",
     "moonDown": "below the horizon",
-    "phases": ["New Moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full Moon", "Waning gibbous", "Last quarter", "Waning crescent"],
-    "cardinals": ["N", "E", "S", "W"],
+    "phases": [
+      "New Moon",
+      "Waxing crescent",
+      "First quarter",
+      "Waxing gibbous",
+      "Full Moon",
+      "Waning gibbous",
+      "Last quarter",
+      "Waning crescent"
+    ],
+    "cardinals": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
     "alt": "Map of the sky above Paris with stars, constellations and the Moon.",
     "note": "Calculated in your browser for this portfolio. Hold it above your head: east is on the left."
   },
   "next": {
-    "title": "Next up: a RAG.",
+    "title": "Next up: a doctor for slow SQL.",
     "status": "In progress",
-    "lead": "A language model that opens its books before it answers.",
-    "text": "I’m building a retrieval-augmented generation system. It searches documents for the right passage, then uses it to write the answer.",
-    "question": "Where does this answer come from?",
+    "lead": "Give it a slow query. It looks for the cause, cites its source and proves the gain.",
+    "text": "I’m building a RAG on the official PostgreSQL documentation. The goal: read a query’s execution plan, find the right passage, suggest a fix with its source, then time it before and after on a test database.",
+    "question": "Why is this query slow?",
     "found": "Passage found",
-    "answer": "Answer coming soon",
+    "answer": "Result coming soon",
     "practiceTitle": "What I’m already practising for it",
-    "practice": ["Tokens and embeddings", "Semantic search", "Attention, coded in NumPy", "LLM APIs and streaming", "Structured output", "Tool calling"],
-    "alt": "A question is compared with five passages. One lights up and leads to an answer that is still hidden."
+    "practice": [
+      "Embeddings and semantic search",
+      "PostgreSQL",
+      "Attention, coded in NumPy",
+      "LLM APIs and streaming",
+      "Structured output",
+      "Tool calling"
+    ],
+    "alt": "A slow SQL query is compared with five passages of documentation. One lights up and leads to a before and after comparison that is still hidden.",
+    "before": "Before",
+    "after": "After"
   },
   "skills": {
     "title": "Skills, and where I used them.",
-    "columns": ["Skill", "Level", "Used in"],
+    "columns": [
+      "Skill",
+      "Level",
+      "Used in"
+    ],
     "rows": [
-      ["Python", "Good", [["next", "AI notebooks"]]],
-      ["C", "Good", [["ocr", "OCR Project"]]],
-      ["C# and Unity", "Fair", [["night", "Night Protocol"]]],
-      ["Machine learning and LLMs", "Learning now", [["ocr", "OCR Project"], ["next", "RAG"]]],
-      ["Image processing", "Team project", [["ocr", "OCR Project"]]],
-      ["NumPy", "Basics", [["next", "AI notebooks"]]],
-      ["Web: JavaScript, React, APIs", "With AI assistance", [["sky", "Tonight’s Sky"]]],
-      ["Git and GitHub", "Regular use", [["night", "Night Protocol"], ["sky", "Tonight’s Sky"]]],
-      ["Java", "Beginner", []]
+      [
+        "Python",
+        "Good",
+        [
+          [
+            "next",
+            "AI notebooks"
+          ]
+        ]
+      ],
+      [
+        "PostgreSQL",
+        "Advanced",
+        [
+          [
+            "next",
+            "RAG in progress"
+          ]
+        ]
+      ],
+      [
+        "C",
+        "Good",
+        [
+          [
+            "ocr",
+            "OCR Project"
+          ]
+        ]
+      ],
+      [
+        "C# and Unity",
+        "Fair",
+        [
+          [
+            "night",
+            "Night Protocol"
+          ]
+        ]
+      ],
+      [
+        "LLMs and machine learning",
+        "Learning now",
+        [
+          [
+            "next",
+            "RAG in progress"
+          ],
+          [
+            "ocr",
+            "OCR Project"
+          ]
+        ]
+      ],
+      [
+        "Image processing",
+        "Team project",
+        [
+          [
+            "ocr",
+            "OCR Project"
+          ]
+        ]
+      ],
+      [
+        "NumPy and Pandas",
+        "Learning now",
+        [
+          [
+            "next",
+            "AI notebooks"
+          ]
+        ]
+      ],
+      [
+        "Web: JavaScript, React, Node.js",
+        "Fair, with AI assistance",
+        [
+          [
+            "sky",
+            "Tonight’s Sky"
+          ]
+        ]
+      ],
+      [
+        "Git and GitHub",
+        "Regular use",
+        [
+          [
+            "night",
+            "Night Protocol"
+          ],
+          [
+            "sky",
+            "Tonight’s Sky"
+          ]
+        ]
+      ]
     ],
     "aiTitle": "About AI assistance",
     "ai": "I use Codex, Claude Code and Perplexity as assistants. They speed me up. They don’t replace understanding what I ship."
@@ -94,15 +270,27 @@
   "journey": {
     "title": "Background",
     "items": [
-      ["2024 to today", "EPITA, engineering school", "First year of the engineering cycle (ING1)."],
-      ["Before EPITA", "ISC La Ville du Bois", "French baccalauréat, specialising in mathematics and physics."],
-      ["4 months", "Chronodrive", "Delivery driver."]
+      [
+        "2024 to 2029",
+        "EPITA, Paris",
+        "Engineering degree in computer science. Engineering cycle since September 2026."
+      ],
+      [
+        "January to May 2026",
+        "San Francisco State University",
+        "Exchange semester taught in English: web development, C++, mathematics and astronomy."
+      ],
+      [
+        "July to August 2026",
+        "Chronodrive",
+        "Order preparation and customer service. 98% of orders delivered in under five minutes."
+      ]
     ],
-    "more": "Outside of code: Formula 1, volleyball and logic games. In the long run, I’d like to work abroad, ideally in the United States."
+    "more": "English: TOEIC 895/990. Spanish: A2. Outside of code: Formula 1, volleyball (former team captain), football and video games."
   },
   "contact": {
     "title": "Have an AI internship to offer? Let’s talk.",
-    "text": "I’m available from September 2027 to January 2028 in Île-de-France.",
+    "text": "I’m available from September 2027 to January 2028, in San Francisco or the Paris area.",
     "cv": "Download my CV"
   },
   "footer": "Designed and built by Florian Moallic, with AI assistance.",
@@ -111,7 +299,11 @@
     "meta": "Night Protocol | A horror game by Florian Moallic and team",
     "description": "Night Protocol, a co-operative first-person horror game made with Unity, for one to four players. How it plays, what Florian Moallic built and the skills behind it.",
     "back": "Portfolio",
-    "nav": { "play": "Play", "creature": "The creature", "built": "What I built" },
+    "nav": {
+      "play": "Play",
+      "creature": "The creature",
+      "built": "What I built"
+    },
     "tagline": "You are locked in the school. Night is falling. Something has just woken up.",
     "mission": "Find the four papers. Each one holds a digit of the exit code.",
     "move": "Move your torch with the mouse or your finger.",
@@ -125,43 +317,146 @@
     "sceneAlt": "Dark school corridor with an exit door at the far end.",
     "gameTitle": "One night, six moments",
     "game": [
-      ["Explore while it’s light", "Find the torch, batteries and anything useful."],
-      ["Night falls", "Once everyone is in the machine room, the clock jumps from 18:00 to 22:00."],
-      ["Restore the power", "The circuit breaker is in the basement."],
-      ["Find the code", "Four hidden papers, four digits, one locked door."],
-      ["Face the barricade", "The creature nails the exit shut, screams, and gives you ten seconds to run."],
-      ["Pull the nails and escape", "Every nail makes a noise. Every noise brings it back."]
+      [
+        "Explore while it’s light",
+        "Find the torch, batteries and anything useful."
+      ],
+      [
+        "Night falls",
+        "Once everyone is in the machine room, the clock jumps from 18:00 to 22:00."
+      ],
+      [
+        "Restore the power",
+        "The circuit breaker is in the basement."
+      ],
+      [
+        "Find the code",
+        "Four hidden papers, four digits, one locked door."
+      ],
+      [
+        "Face the barricade",
+        "The creature nails the exit shut, screams, and gives you ten seconds to run."
+      ],
+      [
+        "Pull the nails and escape",
+        "Every nail makes a noise. Every noise brings it back."
+      ]
     ],
     "creatureTitle": "It listens before it looks.",
     "creatureText": "These are the real distances from the game. Stand behind it and see how close you can get.",
     "gait": "How you move",
-    "gaits": ["Run", "Walk", "Crouch"],
+    "gaits": [
+      "Run",
+      "Walk",
+      "Crouch"
+    ],
     "distance": "Distance",
-    "verdicts": { "near": "Too close. It senses you all around within 4 metres.", "heard": "It heard you.", "safe": "It doesn’t know you’re there." },
+    "verdicts": {
+      "near": "Too close. It senses you all around within 4 metres.",
+      "heard": "It heard you.",
+      "safe": "It doesn’t know you’re there."
+    },
     "sight": "sight: 35 m",
     "creatureAlt": "Plan view of the creature: a vision cone of 150 degrees reaching 35 metres, and hearing circles of 6 and 16 metres.",
     "builtTitle": "What I built, and the skill behind it",
     "builtIntro": "Night Protocol is a four-person project. These are the parts I worked on.",
     "built": [
-      ["Movement, camera and stamina", "Real-time programming in C#"],
-      ["Inventory, pick-up and drop", "Data structures and game state"],
-      ["Torch and batteries", "Managing a resource, giving clear feedback"],
-      ["Papers, keypad and random item placement", "Puzzle logic that changes each game"],
-      ["Circuit breaker, quests and barricade", "Linking separate systems into one progression"],
-      ["December 2026 final version", "Automated tests, bug fixing and packaging"]
+      [
+        "Movement, camera and stamina",
+        "Real-time programming in C#"
+      ],
+      [
+        "Inventory, pick-up and drop",
+        "Data structures and game state"
+      ],
+      [
+        "Torch and batteries",
+        "Managing a resource, giving clear feedback"
+      ],
+      [
+        "Papers, keypad and random item placement",
+        "Puzzle logic that changes each game"
+      ],
+      [
+        "Circuit breaker, quests and barricade",
+        "Linking separate systems into one progression"
+      ],
+      [
+        "December 2026 final version",
+        "Automated tests, bug fixing and packaging"
+      ]
     ],
-    "figures": [["56", "automated play scenarios"], ["4", "playable characters"], ["1 to 4", "players, online or local"]],
+    "figures": [
+      [
+        "56",
+        "automated play scenarios"
+      ],
+      [
+        "4",
+        "playable characters"
+      ],
+      [
+        "1 to 4",
+        "players, online or local"
+      ]
+    ],
     "teamTitle": "Built with my team",
     "team": "My teammates worked on multiplayer, the first versions of the creature’s AI, menus, animations and much of the campus.",
     "gainedTitle": "What I came away with",
-    "gained": ["A bug is rarely where it shows up. I learned to trace it through the systems.", "Four people in one Unity project means agreeing on who touches what.", "A finished game takes far more than a working prototype."],
+    "gained": [
+      "A bug is rarely where it shows up. I learned to trace it through the systems.",
+      "Four people in one Unity project means agreeing on who touches what.",
+      "A finished game takes far more than a working prototype."
+    ],
     "playTitle": "Play Night Protocol",
     "playSoon": "The public download isn’t online yet. Want to try the game or see the code? Ask me.",
     "ask": "Ask for access",
     "download": "Download for Windows",
-    "specs": [["Platform", "Windows"], ["Players", "1 to 4"], ["Online", "Join with a 6-character code"], ["Made with", "Unity 2022.3, C#, Mirror"]],
+    "specs": [
+      [
+        "Platform",
+        "Windows"
+      ],
+      [
+        "Players",
+        "1 to 4"
+      ],
+      [
+        "Online",
+        "Join with a 6-character code"
+      ],
+      [
+        "Made with",
+        "Unity 2022.3, C#, Mirror"
+      ]
+    ],
     "controlsTitle": "Controls",
-    "controls": [["Z Q S D", "Move"], ["Shift", "Run"], ["Ctrl", "Crouch, silently"], ["E", "Interact"], ["F", "Torch"], ["I", "Inventory"]],
+    "controls": [
+      [
+        "Z Q S D",
+        "Move"
+      ],
+      [
+        "Shift",
+        "Run"
+      ],
+      [
+        "Ctrl",
+        "Crouch, silently"
+      ],
+      [
+        "E",
+        "Interact"
+      ],
+      [
+        "F",
+        "Torch"
+      ],
+      [
+        "I",
+        "Inventory"
+      ]
+    ],
     "nextProject": "Next project: Tonight’s Sky"
   }
 }

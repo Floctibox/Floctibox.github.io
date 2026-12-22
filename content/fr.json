@@ -1,29 +1,70 @@
 {
   "meta": "Florian Moallic | À la recherche d’un stage en IA",
-  "description": "Étudiant ingénieur à EPITA, je recherche un stage en IA en Île-de-France, de septembre 2027 à janvier 2028. Trois projets : OCR, Night Protocol et Tonight’s Sky.",
+  "description": "Étudiant ingénieur à EPITA, je recherche un stage en IA ou ML engineering à San Francisco ou en région parisienne, de septembre 2027 à janvier 2028. Projets : OCR, Night Protocol, Tonight’s Sky et un RAG sur PostgreSQL.",
   "skip": "Aller au contenu",
   "language": "Choisir la langue",
   "home": "Florian Moallic, accueil",
   "menu": "Navigation principale",
-  "nav": { "work": "Projets", "skills": "Compétences", "journey": "Parcours", "contact": "Contact" },
+  "nav": {
+    "work": "Projets",
+    "skills": "Compétences",
+    "journey": "Parcours",
+    "contact": "Contact"
+  },
   "hero": {
     "who": "Florian Moallic, étudiant ingénieur à EPITA",
     "title": "Je recherche un stage en IA.",
     "intro": "J’aime démonter un problème difficile jusqu’à ce que ça marche. J’ai construit un lecteur d’images, un jeu d’horreur et un guide du ciel nocturne. Maintenant, je veux le faire avec l’IA, dans une vraie équipe.",
-    "facts": [["Quand", "Septembre 2027 à janvier 2028"], ["Où", "Île-de-France"], ["Domaines", "Machine learning, AI engineering, LLM, data"]],
+    "facts": [
+      [
+        "Quand",
+        "Septembre 2027 à janvier 2028"
+      ],
+      [
+        "Où",
+        "San Francisco, ou région parisienne"
+      ],
+      [
+        "Domaines",
+        "AI engineering, machine learning, LLM"
+      ]
+    ],
     "projects": "Voir mes projets",
     "contact": "Me contacter",
     "worlds": "Aller à un projet"
   },
-  "work": { "title": "Trois projets, et ce que chacun m’a appris.", "intro": "Des univers différents, une même méthode : comprendre, construire, tester, recommencer." },
-  "labels": { "mine": "Ce que j’ai fait", "needed": "Compétences mobilisées", "gained": "Ce que j’en retire", "team": "Projet d’équipe", "solo": "Projet individuel, avec assistance IA" },
+  "work": {
+    "title": "Trois projets, et ce que chacun m’a appris.",
+    "intro": "Des univers différents, une même méthode : comprendre, construire, tester, recommencer."
+  },
+  "labels": {
+    "mine": "Ce que j’ai fait",
+    "needed": "Compétences mobilisées",
+    "gained": "Ce que j’en retire",
+    "team": "Projet d’équipe",
+    "solo": "Projet individuel, avec assistance IA"
+  },
   "ocr": {
     "name": "OCR Project",
     "lead": "Une photo de mots mêlés en entrée. La grille résolue en sortie.",
-    "mine": "J’ai travaillé sur la reconnaissance des cases et des lettres, dans la grille et dans la liste de mots. J’ai aussi participé, dans une moindre mesure, à l’entraînement du réseau de neurones.",
-    "needed": ["C", "Traitement d’image", "Réseaux de neurones", "Reconnaissance de caractères"],
-    "gained": ["Transformer des pixels bruts en données exploitables", "Voir comment un réseau apprend à lire, et où il se trompe", "Intégrer ma partie dans une chaîne où chaque étape dépend de la précédente"],
-    "stages": ["Image", "Cases", "Lettres", "Résolu"],
+    "mine": "Dans une équipe de quatre, j’ai détecté les lignes et les colonnes grâce à la proportion de pixels noirs, puis découpé chaque lettre pour la reconnaissance. J’ai aussi participé, dans une moindre mesure, à l’entraînement du réseau de neurones.",
+    "needed": [
+      "C",
+      "Traitement d’image",
+      "Réseaux de neurones",
+      "Reconnaissance de caractères"
+    ],
+    "gained": [
+      "Transformer des pixels bruts en données exploitables",
+      "Voir comment un réseau apprend à lire, et où il se trompe",
+      "Intégrer ma partie dans une chaîne où chaque étape dépend de la précédente"
+    ],
+    "stages": [
+      "Image",
+      "Cases",
+      "Lettres",
+      "Résolu"
+    ],
     "stagesLabel": "Étapes de la reconnaissance",
     "words": "Mots à trouver",
     "hint": "Choisissez un mot pour le retrouver dans la grille.",
@@ -34,17 +75,36 @@
     "name": "Night Protocol",
     "lead": "Un jeu d’horreur dans notre école. Un à quatre joueurs, une créature, une seule sortie.",
     "mine": "J’ai développé la majeure partie du gameplay : déplacements, inventaire, lampe torche, digicode, disjoncteur et sortie barricadée.",
-    "needed": ["C#", "Unity 3D", "Programmation gameplay", "Git en équipe"],
-    "gained": ["Faire fonctionner de nombreux systèmes ensemble sans que l’un casse l’autre", "Tester un jeu automatiquement, pas seulement en y jouant", "Aller au bout : du premier prototype à l’installateur Windows"],
+    "needed": [
+      "C#",
+      "Unity 3D",
+      "Programmation gameplay",
+      "Git en équipe"
+    ],
+    "gained": [
+      "Faire fonctionner de nombreux systèmes ensemble sans que l’un casse l’autre",
+      "Tester un jeu automatiquement, pas seulement en y jouant",
+      "Aller au bout : du premier prototype à l’installateur Windows"
+    ],
     "enter": "Entrer dans le campus",
     "alt": "Couloir d’école sombre éclairé par une lampe torche, avec une porte de sortie au fond."
   },
   "sky": {
     "name": "Tonight’s Sky",
     "lead": "Dites-lui où vous êtes. Il vous dit pourquoi lever les yeux.",
-    "mine": "J’ai relié météo, géolocalisation et calculs astronomiques dans une même application web, avec carte du ciel interactive, comptes et rappels par email.",
-    "needed": ["JavaScript", "React", "API REST", "Node.js et MongoDB", "Géolocalisation"],
-    "gained": ["Réunir plusieurs sources de données en une réponse claire", "Manipuler des coordonnées qui changent selon le lieu et l’heure", "Piloter des assistants IA en restant responsable du résultat"],
+    "mine": "Je l’ai développé seul pendant mon semestre à San Francisco State University. Il relie météo, pollution lumineuse, géolocalisation et calculs astronomiques, avec carte du ciel, comptes et rappels par email.",
+    "needed": [
+      "JavaScript",
+      "React",
+      "API REST",
+      "Node.js et MongoDB",
+      "Géolocalisation"
+    ],
+    "gained": [
+      "Réunir plusieurs sources de données en une réponse claire",
+      "Manipuler des coordonnées qui changent selon le lieu et l’heure",
+      "Piloter des assistants IA en restant responsable du résultat"
+    ],
     "repository": "Voir le code sur GitHub",
     "cities": "Le ciel au-dessus de",
     "locate": "Ma position",
@@ -57,36 +117,152 @@
     "percent": " %",
     "moonUp": "au-dessus de l’horizon",
     "moonDown": "sous l’horizon",
-    "phases": ["Nouvelle lune", "Premier croissant", "Premier quartier", "Gibbeuse croissante", "Pleine lune", "Gibbeuse décroissante", "Dernier quartier", "Dernier croissant"],
-    "cardinals": ["N", "E", "S", "O"],
+    "phases": [
+      "Nouvelle lune",
+      "Premier croissant",
+      "Premier quartier",
+      "Gibbeuse croissante",
+      "Pleine lune",
+      "Gibbeuse décroissante",
+      "Dernier quartier",
+      "Dernier croissant"
+    ],
+    "cardinals": [
+      "N",
+      "E",
+      "S",
+      "O"
+    ],
     "alt": "Carte du ciel au-dessus de Paris avec les étoiles, les constellations et la Lune.",
     "note": "Calculé dans votre navigateur pour ce portfolio. Tenez la carte au-dessus de votre tête : l’est est à gauche."
   },
   "next": {
-    "title": "Prochain projet : un RAG.",
+    "title": "Prochain projet : un docteur pour SQL lent.",
     "status": "En cours",
-    "lead": "Un modèle de langage qui ouvre ses livres avant de répondre.",
-    "text": "Je construis un système de génération augmentée par la recherche. Il cherche le bon passage dans des documents, puis s’en sert pour rédiger sa réponse.",
-    "question": "D’où vient cette réponse ?",
+    "lead": "Donnez-lui une requête lente. Il cherche la cause, cite sa source et prouve le gain.",
+    "text": "Je construis un RAG sur la documentation officielle de PostgreSQL. L’objectif : lire le plan d’exécution d’une requête, trouver le bon passage, proposer une correction avec sa source, puis la chronométrer avant et après sur une base de test.",
+    "question": "Pourquoi cette requête est-elle lente ?",
     "found": "Passage trouvé",
-    "answer": "Réponse bientôt disponible",
+    "answer": "Résultat à venir",
     "practiceTitle": "Ce que je pratique déjà pour y arriver",
-    "practice": ["Tokens et embeddings", "Recherche sémantique", "Attention, codée en NumPy", "API de LLM et streaming", "Sorties structurées", "Tool calling"],
-    "alt": "Une question est comparée à cinq passages. L’un s’allume et mène à une réponse encore masquée."
+    "practice": [
+      "Embeddings et recherche sémantique",
+      "PostgreSQL",
+      "Attention, codée en NumPy",
+      "API de LLM et streaming",
+      "Sorties structurées",
+      "Tool calling"
+    ],
+    "alt": "Une requête SQL lente est comparée à cinq passages de documentation. L’un s’allume et mène à une comparaison avant et après encore masquée.",
+    "before": "Avant",
+    "after": "Après"
   },
   "skills": {
     "title": "Mes compétences, et où je les ai utilisées.",
-    "columns": ["Compétence", "Niveau", "Utilisée dans"],
+    "columns": [
+      "Compétence",
+      "Niveau",
+      "Utilisée dans"
+    ],
     "rows": [
-      ["Python", "Bon niveau", [["next", "Notebooks IA"]]],
-      ["C", "Bon niveau", [["ocr", "OCR Project"]]],
-      ["C# et Unity", "Niveau correct", [["night", "Night Protocol"]]],
-      ["Machine learning et LLM", "En apprentissage", [["ocr", "OCR Project"], ["next", "RAG"]]],
-      ["Traitement d’image", "Projet d’équipe", [["ocr", "OCR Project"]]],
-      ["NumPy", "Bases", [["next", "Notebooks IA"]]],
-      ["Web : JavaScript, React, API", "Avec assistance IA", [["sky", "Tonight’s Sky"]]],
-      ["Git et GitHub", "Usage régulier", [["night", "Night Protocol"], ["sky", "Tonight’s Sky"]]],
-      ["Java", "Débutant", []]
+      [
+        "Python",
+        "Bon niveau",
+        [
+          [
+            "next",
+            "Notebooks IA"
+          ]
+        ]
+      ],
+      [
+        "PostgreSQL",
+        "Avancé",
+        [
+          [
+            "next",
+            "RAG en cours"
+          ]
+        ]
+      ],
+      [
+        "C",
+        "Bon niveau",
+        [
+          [
+            "ocr",
+            "OCR Project"
+          ]
+        ]
+      ],
+      [
+        "C# et Unity",
+        "Niveau correct",
+        [
+          [
+            "night",
+            "Night Protocol"
+          ]
+        ]
+      ],
+      [
+        "LLM et machine learning",
+        "En apprentissage",
+        [
+          [
+            "next",
+            "RAG en cours"
+          ],
+          [
+            "ocr",
+            "OCR Project"
+          ]
+        ]
+      ],
+      [
+        "Traitement d’image",
+        "Projet d’équipe",
+        [
+          [
+            "ocr",
+            "OCR Project"
+          ]
+        ]
+      ],
+      [
+        "NumPy et Pandas",
+        "En apprentissage",
+        [
+          [
+            "next",
+            "Notebooks IA"
+          ]
+        ]
+      ],
+      [
+        "Web : JavaScript, React, Node.js",
+        "Correct, avec assistance IA",
+        [
+          [
+            "sky",
+            "Tonight’s Sky"
+          ]
+        ]
+      ],
+      [
+        "Git et GitHub",
+        "Usage régulier",
+        [
+          [
+            "night",
+            "Night Protocol"
+          ],
+          [
+            "sky",
+            "Tonight’s Sky"
+          ]
+        ]
+      ]
     ],
     "aiTitle": "À propos de l’assistance IA",
     "ai": "J’utilise Codex, Claude Code et Perplexity comme assistants. Ils me font gagner du temps. Ils ne remplacent pas la compréhension de ce que je livre."
@@ -94,15 +270,27 @@
   "journey": {
     "title": "Parcours",
     "items": [
-      ["2024 à aujourd’hui", "EPITA, école d’ingénieurs", "Première année du cycle ingénieur (ING1)."],
-      ["Avant EPITA", "ISC La Ville du Bois", "Baccalauréat général, spécialités mathématiques et physique."],
-      ["4 mois", "Chronodrive", "Livreur."]
+      [
+        "2024 à 2029",
+        "EPITA, Paris",
+        "Diplôme d’ingénieur en informatique. Cycle ingénieur depuis septembre 2026."
+      ],
+      [
+        "Janvier à mai 2026",
+        "San Francisco State University",
+        "Semestre d’échange en anglais : développement web, C++, mathématiques et astronomie."
+      ],
+      [
+        "Juillet à août 2026",
+        "Chronodrive",
+        "Préparation de commandes et service client. 98 % des commandes livrées en moins de cinq minutes."
+      ]
     ],
-    "more": "En dehors du code : la Formule 1, le volley et les jeux de réflexion. À terme, j’aimerais travailler à l’étranger, idéalement aux États-Unis."
+    "more": "Anglais : TOEIC 895/990. Espagnol : A2. En dehors du code : la Formule 1, le volley (ancien capitaine), le football et les jeux vidéo."
   },
   "contact": {
     "title": "Un stage en IA à proposer ? Parlons-en.",
-    "text": "Je suis disponible de septembre 2027 à janvier 2028 en Île-de-France.",
+    "text": "Je suis disponible de septembre 2027 à janvier 2028, à San Francisco ou en région parisienne.",
     "cv": "Télécharger mon CV"
   },
   "footer": "Conçu et développé par Florian Moallic, avec assistance IA.",
@@ -111,7 +299,11 @@
     "meta": "Night Protocol | Un jeu d’horreur de Florian Moallic et son équipe",
     "description": "Night Protocol, un jeu d’horreur coopératif à la première personne créé avec Unity, de un à quatre joueurs. Le jeu, ce que Florian Moallic a développé et les compétences associées.",
     "back": "Portfolio",
-    "nav": { "play": "Jouer", "creature": "La créature", "built": "Ma contribution" },
+    "nav": {
+      "play": "Jouer",
+      "creature": "La créature",
+      "built": "Ma contribution"
+    },
     "tagline": "Vous êtes enfermé dans l’école. La nuit tombe. Quelque chose vient de se réveiller.",
     "mission": "Trouvez les quatre papiers. Chacun cache un chiffre du code de sortie.",
     "move": "Déplacez la lampe avec la souris ou le doigt.",
@@ -125,43 +317,146 @@
     "sceneAlt": "Couloir d’école sombre avec une porte de sortie au fond.",
     "gameTitle": "Une nuit en six moments",
     "game": [
-      ["Explorer tant qu’il fait jour", "Trouver la lampe, les piles et tout ce qui peut servir."],
-      ["La nuit tombe", "Quand tout le monde est en salle des machines, l’horloge passe de 18 h à 22 h."],
-      ["Rétablir le courant", "Le disjoncteur est au sous-sol."],
-      ["Trouver le code", "Quatre papiers cachés, quatre chiffres, une porte verrouillée."],
-      ["Affronter la barricade", "La créature cloue la sortie, crie, et vous laisse dix secondes pour fuir."],
-      ["Retirer les clous et s’échapper", "Chaque clou fait du bruit. Chaque bruit la fait revenir."]
+      [
+        "Explorer tant qu’il fait jour",
+        "Trouver la lampe, les piles et tout ce qui peut servir."
+      ],
+      [
+        "La nuit tombe",
+        "Quand tout le monde est en salle des machines, l’horloge passe de 18 h à 22 h."
+      ],
+      [
+        "Rétablir le courant",
+        "Le disjoncteur est au sous-sol."
+      ],
+      [
+        "Trouver le code",
+        "Quatre papiers cachés, quatre chiffres, une porte verrouillée."
+      ],
+      [
+        "Affronter la barricade",
+        "La créature cloue la sortie, crie, et vous laisse dix secondes pour fuir."
+      ],
+      [
+        "Retirer les clous et s’échapper",
+        "Chaque clou fait du bruit. Chaque bruit la fait revenir."
+      ]
     ],
     "creatureTitle": "Elle écoute avant de regarder.",
     "creatureText": "Ce sont les vraies distances du jeu. Placez-vous derrière elle et voyez jusqu’où vous pouvez approcher.",
     "gait": "Votre allure",
-    "gaits": ["Courir", "Marcher", "Accroupi"],
+    "gaits": [
+      "Courir",
+      "Marcher",
+      "Accroupi"
+    ],
     "distance": "Distance",
-    "verdicts": { "near": "Trop près. À moins de 4 mètres, elle vous perçoit tout autour d’elle.", "heard": "Elle vous a entendu.", "safe": "Elle ne sait pas que vous êtes là." },
+    "verdicts": {
+      "near": "Trop près. À moins de 4 mètres, elle vous perçoit tout autour d’elle.",
+      "heard": "Elle vous a entendu.",
+      "safe": "Elle ne sait pas que vous êtes là."
+    },
     "sight": "vue : 35 m",
     "creatureAlt": "Vue de dessus de la créature : un cône de vision de 150 degrés sur 35 mètres, et des cercles d’écoute de 6 et 16 mètres.",
     "builtTitle": "Ce que j’ai développé, et la compétence derrière",
     "builtIntro": "Night Protocol est un projet à quatre. Voici les parties sur lesquelles j’ai travaillé.",
     "built": [
-      ["Déplacements, caméra et endurance", "Programmation temps réel en C#"],
-      ["Inventaire, ramassage et dépôt d’objets", "Structures de données et état du jeu"],
-      ["Lampe torche et piles", "Gérer une ressource, donner un retour clair"],
-      ["Papiers, digicode et objets placés au hasard", "Une logique d’énigme qui change à chaque partie"],
-      ["Disjoncteur, quêtes et barricade", "Relier des systèmes séparés en une progression"],
-      ["Version finale de décembre 2026", "Tests automatisés, corrections et installateur"]
+      [
+        "Déplacements, caméra et endurance",
+        "Programmation temps réel en C#"
+      ],
+      [
+        "Inventaire, ramassage et dépôt d’objets",
+        "Structures de données et état du jeu"
+      ],
+      [
+        "Lampe torche et piles",
+        "Gérer une ressource, donner un retour clair"
+      ],
+      [
+        "Papiers, digicode et objets placés au hasard",
+        "Une logique d’énigme qui change à chaque partie"
+      ],
+      [
+        "Disjoncteur, quêtes et barricade",
+        "Relier des systèmes séparés en une progression"
+      ],
+      [
+        "Version finale de décembre 2026",
+        "Tests automatisés, corrections et installateur"
+      ]
     ],
-    "figures": [["56", "scénarios de jeu automatisés"], ["4", "personnages jouables"], ["1 à 4", "joueurs, en ligne ou en local"]],
+    "figures": [
+      [
+        "56",
+        "scénarios de jeu automatisés"
+      ],
+      [
+        "4",
+        "personnages jouables"
+      ],
+      [
+        "1 à 4",
+        "joueurs, en ligne ou en local"
+      ]
+    ],
     "teamTitle": "Réalisé avec mon équipe",
     "team": "Mes coéquipiers ont travaillé sur le multijoueur, les premières versions de l’IA de la créature, les menus, les animations et une grande partie du campus.",
     "gainedTitle": "Ce que j’en retire",
-    "gained": ["Un bug est rarement là où il apparaît. J’ai appris à le remonter à travers les systèmes.", "À quatre dans un même projet Unity, il faut décider qui touche à quoi.", "Un jeu fini demande bien plus qu’un prototype qui marche."],
+    "gained": [
+      "Un bug est rarement là où il apparaît. J’ai appris à le remonter à travers les systèmes.",
+      "À quatre dans un même projet Unity, il faut décider qui touche à quoi.",
+      "Un jeu fini demande bien plus qu’un prototype qui marche."
+    ],
     "playTitle": "Jouer à Night Protocol",
     "playSoon": "Le téléchargement public n’est pas encore en ligne. Envie d’essayer le jeu ou de voir le code ? Demandez-moi.",
     "ask": "Demander l’accès",
     "download": "Télécharger pour Windows",
-    "specs": [["Plateforme", "Windows"], ["Joueurs", "1 à 4"], ["En ligne", "Rejoindre avec un code à 6 caractères"], ["Créé avec", "Unity 2022.3, C#, Mirror"]],
+    "specs": [
+      [
+        "Plateforme",
+        "Windows"
+      ],
+      [
+        "Joueurs",
+        "1 à 4"
+      ],
+      [
+        "En ligne",
+        "Rejoindre avec un code à 6 caractères"
+      ],
+      [
+        "Créé avec",
+        "Unity 2022.3, C#, Mirror"
+      ]
+    ],
     "controlsTitle": "Commandes",
-    "controls": [["Z Q S D", "Se déplacer"], ["Maj", "Courir"], ["Ctrl", "S’accroupir, sans bruit"], ["E", "Interagir"], ["F", "Lampe torche"], ["I", "Inventaire"]],
+    "controls": [
+      [
+        "Z Q S D",
+        "Se déplacer"
+      ],
+      [
+        "Maj",
+        "Courir"
+      ],
+      [
+        "Ctrl",
+        "S’accroupir, sans bruit"
+      ],
+      [
+        "E",
+        "Interagir"
+      ],
+      [
+        "F",
+        "Lampe torche"
+      ],
+      [
+        "I",
+        "Inventaire"
+      ]
+    ],
     "nextProject": "Projet suivant : Tonight’s Sky"
   }
 }

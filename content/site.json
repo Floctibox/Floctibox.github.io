@@ -1,10 +1,16 @@
 {
   "name": "Florian Moallic",
   "url": "https://floctibox.github.io",
-  "email": null,
-  "linkedin": null,
+  "email": "florian.moallic@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/florian-moallic-0b711b36b",
   "cv": null,
   "github": "https://github.com/Floctibox",
-  "sky": { "repository": "https://github.com/Floctibox/Tonight-s-Sky", "drawnOn": "2026-12-22T21:00:00Z" },
-  "night": { "download": null, "trailer": null }
+  "sky": {
+    "repository": "https://github.com/Floctibox/Tonight-s-Sky",
+    "drawnOn": "2026-12-22T21:00:00Z"
+  },
+  "night": {
+    "download": null,
+    "trailer": null
+  }
 }

@@ -215,9 +215,10 @@ kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding-in
 .pages .hit{background:#fff3f5;transform:translateY(-18px);box-shadow:0 18px 40px -14px #0009}
 .hit i{background:#dcb4c0}.hit i:nth-child(2),.hit i:nth-child(3){background:#c22a57}
 .hit b{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:15px}
-.answer{position:relative;justify-self:end;width:86%;background:#3d0c1d;border-radius:18px 18px 4px 18px;padding:26px 24px;display:grid;gap:13px}
-.answer i{height:12px;filter:blur(4px)}
-.answer b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px}
+.ask code{display:block;font:500 15px/1.6 var(--mono);color:#8a1f42;margin-bottom:8px}
+.answer{justify-self:end;width:86%;background:#3d0c1d;border-radius:18px 18px 4px 18px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;font-weight:650}
+.answer i{height:18px;filter:blur(5px)}.answer i:nth-of-type(1){width:100%;background:#d95a7e}.answer i:nth-of-type(2){width:16%;background:#ffd9e2}
+.answer b{grid-column:1/-1;font-size:18px}
 
 .skills,.journey{padding-block:clamp(72px,9vw,130px)}
 .skills h2{max-width:14ch}
@@ -229,7 +230,7 @@ tbody tr{border-top:2px solid var(--line)}
 tbody th,tbody td{padding:16px 20px 16px 0}
 td a{display:inline-block;margin-right:18px;padding-block:4px;text-underline-offset:5px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
 .aside{margin-top:36px;color:var(--soft)}.aside strong{color:var(--ink)}
-main>.journey{padding-top:0}
+main>.journey{padding-top:28px}
 .journey ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);margin-top:40px}
 .journey li{border-top:2px solid var(--line);padding-top:18px}
 .journey li span,.journey li p{color:var(--soft)}
@@ -255,7 +256,7 @@ body{font-size:16px}
 .header{height:auto;flex-wrap:wrap;gap:0 16px;padding-block:6px}
 .header nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:15px}
 .header nav a{padding-block:8px 10px}
-:root{scroll-padding-top:96px}
+:root{scroll-padding-top:104px}
 .scene.game{min-height:calc(100svh - 96px)}
 .scene-text{padding-block:62svh 28px}
 .game .scene-text{padding-top:300px}
