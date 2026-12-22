@@ -2,38 +2,33 @@ import { readFile, stat } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-const root = fileURLToPath(new URL('../', import.meta.url));
-const dist = path.join(root, 'dist');
+const root = fileURLToPath(new URL('../', import.meta.url)), dist = path.join(root, 'dist');
+const files = { 'index.html': 'en', 'fr/index.html': 'fr', 'night-protocol/index.html': 'en', 'fr/night-protocol/index.html': 'fr' };
+const idsOf = html => [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+const load = file => readFile(path.join(dist, file), 'utf8');
 let checked = 0;
-for (const locale of ['en', 'fr']) {
- const file = locale === 'en' ? 'index.html' : 'fr/index.html';
- const html = await readFile(path.join(dist, file), 'utf8');
- const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
- assert.equal(new Set(ids).size, ids.length, `${locale}: unique IDs`);
- assert(html.includes(`<html lang="${locale}">`));
- assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
- assert(html.indexOf('id="ocr"') < html.indexOf('id="night"'));
- assert(html.indexOf('id="night"') < html.indexOf('id="sky"'));
- assert(!html.includes('undefined') && !html.includes('href="#"'));
- assert(html.includes('hreflang="x-default"'));
- for (const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-  if (/^(https?:|mailto:|data:)/.test(href)) continue;
-  if (href.startsWith('#')) { assert(ids.includes(href.slice(1)), `Missing anchor ${href}`); }
-  else {
-   const target = path.resolve(dist, path.dirname(file), href);
-   assert(target.startsWith(dist), 'Local resource must stay inside dist');
-   const info = await stat(target);
-   if (info.isDirectory()) await stat(path.join(target,'index.html'));
+for (const [file, lang] of Object.entries(files)) {
+  const html = await load(file), ids = idsOf(html);
+  assert.equal(new Set(ids).size, ids.length, `${file}: unique IDs`);
+  assert(html.includes(`<html lang="${lang}"`), `${file}: language`);
+  assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `${file}: one h1`);
+  assert(!/undefined|NaN|\[object/.test(html), `${file}: missing value`);
+  for (const code of ['en', 'fr', 'x-default']) assert(html.includes(`hreflang="${code}"`));
+  for (const [, link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^(https?:|mailto:)/.test(link)) continue;
+    const [target, hash] = link.split('#');
+    let full = path.resolve(dist, path.dirname(file), target || path.basename(file));
+    assert(full.startsWith(dist), `${file}: ${link} leaves dist`);
+    if ((await stat(full)).isDirectory()) full = path.join(full, 'index.html');
+    await stat(full);
+    if (hash) assert(idsOf(await readFile(full, 'utf8')).includes(hash), `${file}: missing anchor ${link}`);
+    checked++;
   }
-  checked++;
- }
- const content = JSON.parse(await readFile(path.join(root, 'content', `${locale}.json`), 'utf8'));
- assert(content.projects.length >= 3);
- assert.equal(content.nav.length, 5);
 }
-const en = JSON.parse(await readFile(path.join(root, 'content/en.json'), 'utf8'));
-const fr = JSON.parse(await readFile(path.join(root, 'content/fr.json'), 'utf8'));
-function shape(value) { if (Array.isArray(value)) return value.map(shape); if(value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,shape(v)])); return typeof value; }
-assert.deepEqual(shape(en),shape(fr), 'Translation structures match');
-for (const file of ['robots.txt','sitemap.xml','.nojekyll']) await stat(path.join(dist,file));
-console.log(`PASS: both locales, semantic headings, project order, translation parity, ${checked} internal links/resources, SEO files.`);
+const home = await load('index.html');
+assert(home.indexOf('id="ocr"') < home.indexOf('id="night"') && home.indexOf('id="night"') < home.indexOf('id="sky"') && home.indexOf('id="sky"') < home.indexOf('id="next"'), 'Project order');
+const [en, fr] = await Promise.all(['en', 'fr'].map(async l => JSON.parse(await readFile(path.join(root, `content/${l}.json`), 'utf8'))));
+const shape = v => Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v;
+assert.deepEqual(shape(en), shape(fr), 'Translation structures match');
+for (const file of ['robots.txt', 'sitemap.xml', '.nojekyll']) await stat(path.join(dist, file));
+console.log(`PASS: ${Object.keys(files).length} pages, ${checked} internal links and anchors, matching translations.`);

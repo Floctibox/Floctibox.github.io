@@ -1,45 +1,206 @@
-import { readFile, mkdir, writeFile, cp } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-const root = fileURLToPath(new URL('../', import.meta.url));
+import { corridor, wordSearch, words } from './drawings.mjs';
+import { dome, moonPath, phaseIndex } from '../assets/sky.js';
+
+const root = fileURLToPath(new URL('../', import.meta.url)), out = path.join(root, 'dist');
 const read = async file => JSON.parse(await readFile(path.join(root, 'content', file), 'utf8'));
 const site = await read('site.json');
-const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-// Only these two editorial tags are allowed in content headings.
-const heading = value => escape(value).replaceAll('&lt;br&gt;', '<br>').replaceAll('&lt;em&gt;', '<em>').replaceAll('&lt;/em&gt;', '</em>');
-const out = path.join(root, 'dist');
-await mkdir(path.join(out, 'fr'), { recursive: true });
+// PREVIEW=1 links to index.html files, for hosts that do not serve folders.
+const folder = process.env.PREVIEW ? 'index.html' : '';
+const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const list = (items, cls) => `<ul class="${cls}">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+const facts = (rows, cls) => `<dl class="${cls}">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+const grid = wordSearch(), hall = corridor();
+const PARIS = [48.8566, 2.3522];
+
+await rm(out, { recursive: true, force: true });
+await mkdir(out, { recursive: true });
 await cp(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
-function art(id) {
- if (id === 'ocr') {
-  const rows = ['NEURAL', 'CTQMSP', 'VODATA', 'LRXYIC', 'AWFZME', 'CPTHON'];
-  return `<svg viewBox="0 0 800 570" aria-hidden="true"><defs><radialGradient id="ocr-glow"><stop stop-color="#652939" stop-opacity=".45"/><stop offset="1" stop-color="#17171a" stop-opacity="0"/></radialGradient></defs><rect width="800" height="570" fill="url(#ocr-glow)"/><g transform="translate(100 80) rotate(-7 240 210)"><rect width="400" height="410" rx="8" fill="#1e1e22" stroke="#696267"/><rect x="22" y="23" width="350" height="49" rx="24" fill="#803348"/>${rows.map((row,y)=>[...row].map((letter,x)=>`<text x="${48+x*59}" y="${57+y*62}" fill="${y === 0 ? '#fff4f3' : '#aaa6ac'}" font-size="26" font-family="monospace" text-anchor="middle">${letter}</text>`).join('')).join('')}</g><path d="M520 260h65m-12-12 12 12-12 12" fill="none" stroke="#ba7d8c"/><rect x="610" y="208" width="110" height="110" rx="4" fill="#242026" stroke="#99606d"/><text x="665" y="286" text-anchor="middle" fill="#e4d8db" font-size="70" font-family="Georgia">A</text><path d="M610 345h110M610 355h70" stroke="#686067"/></svg>`;
- }
- if (id === 'night') return `<svg viewBox="0 0 800 570" aria-hidden="true"><defs><linearGradient id="hall" x2="0" y2="1"><stop stop-color="#29272b"/><stop offset="1" stop-color="#090a0d"/></linearGradient><radialGradient id="light"><stop stop-color="#a59580" stop-opacity=".3"/><stop offset="1" stop-color="#17171a" stop-opacity="0"/></radialGradient></defs><rect width="800" height="570" fill="#0b0c10"/><path d="M0 0 300 160v250L0 570zM800 0 500 160v250l300 160z" fill="url(#hall)"/><path d="m0 570 300-160h200l300 160" fill="#18171b"/><path d="m0 0 300 160h200L800 0" fill="#1c1b20"/><g fill="none" stroke="#555057" stroke-opacity=".5"><path d="M0 0 300 160v250L0 570M800 0 500 160v250l300 160M100 54v460m110-400v345M700 54v460M590 114v345M0 270h300m200 0h300M200 570l150-160m250 160L450 410M70 530h660M200 464h400"/></g><rect x="341" y="205" width="118" height="205" fill="#391e2a" stroke="#754352"/><rect x="353" y="218" width="94" height="181" fill="#291a23"/><path d="M432 310h10" stroke="#d0b69c" stroke-width="3"/><path d="m395 190-200 380h410L405 190" fill="url(#light)"/><path d="M367 177h66" stroke="#e6d8c5" stroke-width="3"/><circle cx="400" cy="330" r="225" fill="url(#light)"/></svg>`;
- return `<svg viewBox="0 0 800 570" aria-hidden="true"><defs><radialGradient id="space"><stop stop-color="#4e2c43" stop-opacity=".6"/><stop offset="1" stop-color="#111218" stop-opacity="0"/></radialGradient><mask id="moon"><rect width="800" height="570" fill="white"/><circle cx="639" cy="121" r="46" fill="black"/></mask></defs><rect width="800" height="570" fill="#111218"/><ellipse cx="400" cy="310" rx="350" ry="240" fill="url(#space)"/><g fill="none" stroke="#58525f" stroke-opacity=".45"><ellipse cx="400" cy="290" rx="310" ry="180" transform="rotate(-25 400 290)"/><ellipse cx="400" cy="290" rx="220" ry="230" transform="rotate(35 400 290)"/><circle cx="400" cy="290" r="120"/><path d="M60 290h680M400 40v490" stroke-dasharray="3 9"/></g><path d="m180 340 95-130 90 60 100-100 80 155 100 70M365 270l60 130 120-75" fill="none" stroke="#bb879e" stroke-width="1.5"/>${[[180,340],[275,210],[365,270],[465,170],[545,325],[645,395],[425,400]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#f5e8ed"/><circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#b4879b" stroke-opacity=".3"/>`).join('')}${Array.from({length:58},(_,i)=>`<circle cx="${30+(i*137)%740}" cy="${30+(i*83)%510}" r="${i%3 === 0 ? 1.5 : .8}" fill="#c2becf" opacity="${.2+(i%5)/8}"/>`).join('')}<circle cx="619" cy="130" r="43" fill="#dfd8dc" mask="url(#moon)"/></svg>`;
+await writeFile(path.join(out, 'assets/corridor.svg'), hall.closed);
+await writeFile(path.join(out, 'assets/corridor-open.svg'), hall.open);
+
+const pages = { home: '', night: 'night-protocol/' };
+const route = (lang, page) => (lang === 'fr' ? 'fr/' : '') + pages[page];
+
+function shell({ lang, page, t, title, description, nav, brand, world, body }) {
+  const here = route(lang, page), up = '../'.repeat(here.split('/').length - 1) || './';
+  const to = (l, p) => up + route(l, p) + folder;
+  const alternate = (l, code) => `<link rel="alternate" hreflang="${code}" href="${site.url}/${route(l, page)}">`;
+  const language = (l, label) => `<a href="${to(l, page)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="page"' : ''}>${label}</a>`;
+  return `<!doctype html>
+<html lang="${lang}" data-world="${world}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="#111113">
+<link rel="canonical" href="${site.url}/${here}">
+${alternate('en', 'en')}${alternate('fr', 'fr')}${alternate('en', 'x-default')}
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${site.url}/${here}"><meta property="og:locale" content="${lang === 'en' ? 'en_GB' : 'fr_FR'}">
+<link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${up}assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${up}assets/style.css">
+<script type="module" src="${up}assets/main.js"></script>
+</head>
+<body class="page-${page}">
+<a class="skip" href="#main">${t.skip}</a>
+<header class="header">
+${brand({ up, to })}
+<nav aria-label="${t.menu}">${nav.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</nav>
+<div class="languages" role="group" aria-label="${t.language}">${language('en', 'EN')}${language('fr', 'FR')}</div>
+</header>
+<main id="main">
+${body({ up, to })}
+</main>
+<footer class="footer"><p>${esc(t.footer)}</p><a href="#main">${t.top}</a></footer>
+</body>
+</html>
+`;
 }
+
+const lesson = (t, c) => `<div class="lesson"><div><h3>${t.labels.mine}</h3><p>${esc(c.mine)}</p></div><div><h3>${t.labels.needed}</h3>${list(c.needed, 'chips')}</div><div><h3>${t.labels.gained}</h3>${list(c.gained, 'gains')}</div></div>`;
+
+const contactLinks = (t, up) => [[site.email && `mailto:${site.email}`, site.email], [site.linkedin, 'LinkedIn'], [site.github, 'GitHub'], [site.cv && up + site.cv, t.contact.cv]]
+  .filter(([url]) => url).map(([url, label]) => `<a class="button" href="${esc(url)}">${esc(label)}</a>`).join('');
+
+function home(lang, t) {
+  const drawnOn = new Date(site.sky.drawnOn), sky = dome(...PARIS, drawnOn, t.sky.cardinals);
+  const places = [['Paris', ...PARIS, 'Europe/Paris'], ['New York', 40.7128, -74.006, 'America/New_York'], ['Sydney', -33.8688, 151.2093, 'Australia/Sydney']];
+  const strings = { time: t.sky.time, stars: t.sky.stars, lit: t.sky.lit, percent: t.sky.percent, moonUp: t.sky.moonUp, moonDown: t.sky.moonDown, phases: t.sky.phases, cardinals: t.sky.cardinals, here: t.sky.here, denied: t.sky.denied };
+  const n = t.nightCard;
+  return shell({
+    lang, page: 'home', t, title: t.meta, description: t.description, world: 'home',
+    nav: [['work', t.nav.work], ['skills', t.nav.skills], ['journey', t.nav.journey], ['contact', t.nav.contact]],
+    brand: () => `<a class="brand" href="#main" aria-label="${t.home}">Florian Moallic</a>`,
+    body: ({ up, to }) => `
+<section class="hero" data-world="home">
+<div class="hero-text">
+<p class="who">${esc(t.hero.who)}</p>
+<h1>${esc(t.hero.title)}</h1>
+<p class="lead">${esc(t.hero.intro)}</p>
+${facts(t.hero.facts, 'facts')}
+<div class="actions"><a class="button solid" href="#contact">${t.hero.contact}</a><a class="button" href="#work">${t.hero.projects}</a></div>
+</div>
+<nav class="worlds" aria-label="${t.hero.worlds}">
+<a class="w-ocr" href="#ocr"><svg viewBox="70 40 260 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${grid}</svg><span>${t.ocr.name}</span></a>
+<a class="w-night" href="#night"><img src="${up}assets/corridor.svg" alt="" width="1600" height="900"><span>${n.name}</span></a>
+<a class="w-sky" href="#sky"><svg viewBox="-150 -260 300 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sky.svg}</svg><span>${t.sky.name}</span></a>
+</nav>
+</section>
+
+<section class="work-intro wrap" id="work" data-world="home"><h2>${esc(t.work.title)}</h2><p class="lead">${esc(t.work.intro)}</p></section>
+
+<section class="project ocr" id="ocr" data-world="ocr" aria-labelledby="ocr-title">
+<div class="wrap split">
+<div class="project-head"><p class="kind">${t.labels.team}</p><h2 id="ocr-title">${t.ocr.name}</h2><p class="lead">${esc(t.ocr.lead)}</p>
+<div class="needs-js"><div class="stages" role="group" aria-label="${t.ocr.stagesLabel}">${t.ocr.stages.map((s, i) => `<button type="button" data-stage="${i}" aria-pressed="${i === 3}">${s}</button>`).join('')}</div>
+<p class="hint">${t.ocr.hint}</p><div class="words" role="group" aria-label="${t.ocr.words}">${words.map(w => `<button type="button" data-find="${w}" aria-pressed="false">${w}</button>`).join('')}</div></div>
+</div>
+<figure><svg class="grid" data-stage="3" viewBox="-6 -6 492 492" role="img" aria-label="${esc(t.ocr.alt)}">${grid}</svg><figcaption>${t.ocr.note}</figcaption></figure>
+</div>
+<div class="wrap">${lesson(t, t.ocr)}</div>
+</section>
+
+<section class="project night" id="night" data-world="night" aria-labelledby="night-title">
+<div class="scene" data-torch>
+<div class="stage"><img src="${up}assets/corridor.svg" alt="${esc(n.alt)}" width="1600" height="900" loading="lazy"></div><div class="dark"></div>
+<div class="scene-text wrap"><p class="kind">${t.labels.team}</p><h2 id="night-title">${n.name}</h2><p class="lead">${esc(n.lead)}</p><a class="button solid" href="${to(lang, 'night')}">${n.enter}</a></div>
+</div>
+<div class="wrap">${lesson(t, n)}</div>
+</section>
+
+<section class="project sky" id="sky" data-world="sky" aria-labelledby="sky-title">
+<div class="wrap split">
+<figure><svg class="dome" viewBox="-345 -345 690 690" role="img" aria-label="${esc(t.sky.alt)}" data-strings="${esc(JSON.stringify(strings))}">${sky.svg}</svg><figcaption>${t.sky.note}</figcaption></figure>
+<div class="project-head"><p class="kind">${t.labels.solo}</p><h2 id="sky-title">${t.sky.name}</h2><p class="lead">${esc(t.sky.lead)}</p>
+<div class="needs-js"><div class="cities" role="group" aria-label="${t.sky.cities}">${places.map(([name, lat, lon, zone], i) => `<button type="button" data-lat="${lat}" data-lon="${lon}" data-zone="${zone}" aria-pressed="${i === 0}">${name}</button>`).join('')}<button type="button" data-locate aria-pressed="false">${t.sky.locate}</button></div></div>
+<div class="readout" aria-live="polite"><svg class="moon" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="30"/><path d="${moonPath(sky.moon.phase, 30)}"/></svg><div><p><strong data-phase>${t.sky.phases[phaseIndex(sky.moon.phase)]}</strong>, <span data-lit>${Math.round(sky.moon.lit * 100)}${t.sky.percent} ${t.sky.lit}</span>, <span data-up>${sky.moonUp ? t.sky.moonUp : t.sky.moonDown}</span></p><p><span data-count>${sky.up}</span> ${t.sky.stars}</p><p data-when>Paris, ${t.sky.drawn}</p></div></div>
+<a class="button" href="${site.sky.repository}">${t.sky.repository}</a>
+</div>
+</div>
+<div class="wrap">${lesson(t, t.sky)}</div>
+</section>
+
+<section class="next" id="next" data-world="next" aria-labelledby="next-title">
+<div class="wrap split">
+<div><p class="kind status">${t.next.status}</p><h2 id="next-title">${esc(t.next.title)}</h2><p class="lead">${esc(t.next.lead)}</p><p>${esc(t.next.text)}</p>
+<h3>${t.next.practiceTitle}</h3>${list(t.next.practice, 'chips')}</div>
+<div class="rag" role="img" aria-label="${esc(t.next.alt)}"><p class="ask">${esc(t.next.question)}</p><div class="pages">${[0, 1, 2, 3, 4].map(i => `<div${i === 3 ? ' class="hit"' : ''}><i></i><i></i><i></i><i></i><i></i>${i === 3 ? `<b>${t.next.found}</b>` : ''}</div>`).join('')}</div><div class="answer"><i></i><i></i><i></i><b>${t.next.answer}</b></div></div>
+</div>
+</section>
+
+<section class="wrap skills" id="skills" data-world="home"><h2>${esc(t.skills.title)}</h2>
+<table><thead><tr>${t.skills.columns.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${t.skills.rows.map(([name, level, used]) => `<tr><th scope="row">${esc(name)}</th><td>${esc(level)}</td><td>${used.map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('')}</td></tr>`).join('')}</tbody></table>
+<p class="aside"><strong>${t.skills.aiTitle}.</strong> ${esc(t.skills.ai)}</p>
+</section>
+
+<section class="wrap journey" id="journey" data-world="home"><h2>${t.journey.title}</h2><ul>${t.journey.items.map(([when, what, text]) => `<li><span>${when}</span><h3>${esc(what)}</h3><p>${esc(text)}</p></li>`).join('')}</ul><p class="aside">${esc(t.journey.more)}</p></section>
+
+<section class="contact" id="contact" data-world="contact"><div class="wrap"><h2>${esc(t.contact.title)}</h2><p class="lead">${esc(t.contact.text)}</p><div class="actions">${contactLinks(t, up)}</div></div></section>`
+  });
+}
+
+function night(lang, t) {
+  const n = t.night, digits = [4, 0, 7, 1];
+  const strings = { found: n.found, lights: n.lights, dark: n.dark };
+  // Creature diagram, one unit = 10 cm, so the ranges are to scale.
+  const a = 75 * Math.PI / 180, cx = (350 * Math.cos(a)).toFixed(1), cy = (350 * Math.sin(a)).toFixed(1);
+  return shell({
+    lang, page: 'night', t, title: n.meta, description: n.description, world: 'night',
+    nav: [['built', n.nav.built], ['creature', n.nav.creature], ['play', n.nav.play]],
+    brand: ({ to }) => `<a class="brand" href="${to(lang, 'home')}#night"><span aria-hidden="true">←</span> ${n.back}</a>`,
+    body: ({ up, to }) => `
+<section class="scene game" data-torch data-game data-world="night" data-strings="${esc(JSON.stringify(strings))}">
+<div class="stage"><img src="${up}assets/corridor.svg" alt="${esc(n.sceneAlt)}" width="1600" height="900"><img class="opened" src="${up}assets/corridor-open.svg" alt="" width="1600" height="900">
+${digits.map((d, i) => `<button type="button" class="paper p${i}" data-digit="${d}" aria-label="${n.paper} ${i + 1}">${d}</button>`).join('')}</div>
+<div class="dark"></div><div class="stage over" aria-hidden="true"><span class="eyes"></span></div>
+<div class="scene-text wrap">
+<h1>Night Protocol</h1><p class="lead">${esc(n.tagline)}</p>
+<div class="needs-js"><div class="hud"><div class="code" aria-hidden="true">${digits.map(() => '<span></span>').join('')}</div><p data-status aria-live="polite">${esc(n.mission)} ${esc(n.move)}</p></div>
+<div class="won" hidden tabindex="-1"><p><strong>${esc(n.out)}</strong> ${esc(n.outText)}</p></div>
+<div class="actions"><a class="button solid" href="#play">${n.playTitle}</a><button type="button" class="button" data-lights aria-pressed="false">${n.lights}</button><button type="button" class="button" data-again hidden>${n.again}</button></div></div>
+</div>
+</section>
+
+<section class="wrap moments" data-world="night"><h2>${esc(n.gameTitle)}</h2><ol>${n.game.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></section>
+
+<section class="creature" id="creature" data-world="night"><div class="wrap split">
+<div><h2>${esc(n.creatureTitle)}</h2><p class="lead">${esc(n.creatureText)}</p>
+<form class="needs-js sneak" data-verdicts="${esc(JSON.stringify(n.verdicts))}"><fieldset><legend>${n.gait}</legend>${n.gaits.map((g, i) => `<label><input type="radio" name="gait" value="${[16, 6, 0][i]}"${i === 1 ? ' checked' : ''}><span>${g}</span></label>`).join('')}</fieldset>
+<label class="range">${n.distance} <output>12 m</output><input type="range" name="distance" min="2" max="24" value="12"></label><p class="verdict" aria-live="polite">${n.verdicts.safe}</p></form></div>
+<svg class="plan" viewBox="-255 -345 615 690" role="img" aria-label="${esc(n.creatureAlt)}"><path class="cone" d="M0 0L${cx} -${cy}A350 350 0 0 1 ${cx} ${cy}Z"/><circle class="r16" r="160"/><circle class="r6" r="60"/><circle class="r4" r="40"/><g class="beast"><circle r="15"/><circle class="eye" cx="7" cy="-5" r="2.6"/><circle class="eye" cx="7" cy="5" r="2.6"/></g><text x="190" y="6">${n.sight}</text><text x="0" y="-170" text-anchor="middle">16 m</text><text x="0" y="-68" text-anchor="middle">6 m</text><g class="you" transform="translate(-120 0)"><circle r="9"/></g></svg>
+</div></section>
+
+<section class="wrap built" id="built" data-world="night"><h2>${esc(n.builtTitle)}</h2><p class="lead">${esc(n.builtIntro)}</p>
+<ul class="pairs">${n.built.map(([a, b]) => `<li><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ul>
+<div class="figures">${n.figures.map(([a, b]) => `<p><strong>${a}</strong> ${esc(b)}</p>`).join('')}</div>
+<div class="lesson two"><div><h3>${n.gainedTitle}</h3>${list(n.gained, 'gains')}</div><div><h3>${n.teamTitle}</h3><p>${esc(n.team)}</p></div></div>
+</section>
+
+<section class="play" id="play" data-world="night"><div class="wrap split">
+<div><h2>${esc(n.playTitle)}</h2>${site.night.download ? `<div class="actions"><a class="button solid" href="${esc(site.night.download)}">${n.download}</a></div>` : `<p class="lead">${esc(n.playSoon)}</p><div class="actions"><a class="button solid" href="${to(lang, 'home')}#contact">${n.ask}</a></div>`}${facts(n.specs, 'facts')}</div>
+<div><h3>${n.controlsTitle}</h3><dl class="keys">${n.controls.map(([k, v]) => `<div><dt>${k.split(' ').map(x => `<kbd>${x}</kbd>`).join('')}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+</div></section>
+
+<a class="onward" href="${to(lang, 'home')}#sky" data-world="sky"><span class="wrap">${n.nextProject} <span aria-hidden="true">→</span></span></a>`
+  });
+}
+
+// French punctuation and units never start a line on their own.
+const french = v => typeof v === 'string' ? v.replace(/ ([?!:;%])/g, '\u00a0$1').replace(/(\d) (h|m|mètres)\b/g, '$1\u00a0$2').replace(/(\d) à (\d)/g, '$1\u00a0à\u00a0$2') : Array.isArray(v) ? v.map(french) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, french(x)])) : v;
 for (const lang of ['en', 'fr']) {
- const t = await read(`${lang}.json`), base = lang === 'en' ? './' : '../';
- const canonical = `${site.url}/${lang === 'en' ? '' : 'fr/'}`;
- const ids = ['about', 'work', 'skills', 'experience', 'contact'];
- const local = src => `${base}${src}`;
- const link = (href, label, cls='text-link') => `<a class="${cls}" href="${escape(href)}">${escape(label)} <span aria-hidden="true">↗</span></a>`;
- const contactLinks = [[site.email && `mailto:${site.email}`, 'Email'], [site.linkedin, 'LinkedIn'], [site.github, 'GitHub'], [site.cv && local(site.cv), t.cv]].filter(([url])=>url).map(([url,label])=>link(url,label)).join('');
- const html = `<!doctype html>
-<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111113"><title>${escape(t.meta)}</title><meta name="description" content="${escape(t.description)}"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="en" href="${site.url}/"><link rel="alternate" hreflang="fr" href="${site.url}/fr/"><link rel="alternate" hreflang="x-default" href="${site.url}/"><meta property="og:type" content="website"><meta property="og:title" content="${escape(t.meta)}"><meta property="og:description" content="${escape(t.description)}"><meta property="og:url" content="${canonical}"><meta property="og:locale" content="${lang === 'en' ? 'en_GB' : 'fr_FR'}"><link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}assets/style.css"><script src="${base}assets/main.js" defer></script></head>
-<body><a class="skip" href="#main">${t.skip}</a><div class="progress" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
-<header class="header"><a href="#top" class="monogram" aria-label="${t.home}">fm<span>•</span></a><nav aria-label="${lang === 'en' ? 'Main navigation' : 'Navigation principale'}">${ids.map((id,i)=>`<a href="#${id}">${t.nav[i]}</a>`).join('')}</nav><div class="languages" role="group" aria-label="${t.language}"><a href="${base}" lang="en" hreflang="en" ${lang==='en'?'aria-current="page"':''}>EN</a><span>/</span><a href="${base}fr/" lang="fr" hreflang="fr" ${lang==='fr'?'aria-current="page"':''}>FR</a></div></header>
-<main id="main"><section class="hero section" id="top" aria-labelledby="hero-name"><div class="hero-meta"><span>${t.eyebrow}</span><span>Île-de-France <span aria-hidden="true">↗</span></span></div><h1 id="hero-name"><span>Florian</span><span>Moallic<span class="name-dot">.</span></span></h1><div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i><span>FM</span></div>${site.portrait?`<img class="portrait" src="${local(site.portrait)}" alt="${t.portraitAlt}" width="480" height="600">`:''}<div class="hero-bottom"><div><h2>${heading(t.hero)}</h2><p>${t.intro}</p><div class="hero-actions"><a class="button" href="#work">${t.view} <span aria-hidden="true">↘</span></a><a class="text-link" href="#contact">${t.contactCta} <span aria-hidden="true">↗</span></a></div></div><div class="availability"><span class="label"><i></i>${t.available}</span><p>${t.dates}</p><span>${t.place}</span><small>${t.roles}</small></div></div><a class="scroll-link" href="#about">${t.scroll}<span aria-hidden="true">↓</span></a></section>
-<section class="section about" id="about"><p class="eyebrow">${t.aboutLabel}</p><div class="about-grid"><h2 class="section-title">${heading(t.aboutTitle)}</h2><div class="about-copy">${t.about.map(p=>`<p>${escape(p)}</p>`).join('')}<p class="signature">${t.aboutNote}</p></div></div></section>
-<section id="work" class="work"><div class="section work-intro"><p class="eyebrow">${t.workLabel}</p><h2 class="display">${heading(t.workTitle)}</h2><div class="work-intro-bottom"><p>${t.workIntro}</p><nav class="project-index" aria-label="${t.projectNav}">${site.projects.map((p,i)=>`<a href="#${p.id}"><span>0${i+1}</span> ${escape(p.name)}</a>`).join('')}</nav></div></div>
-${site.projects.map((p,i)=>{const copy=t.projects[i];return `<article id="${p.id}" class="project section" aria-labelledby="title-${p.id}"><div class="project-top"><p class="eyebrow">0${i+1} / ${copy.type}</p><span class="project-count">0${i+1} — ${String(site.projects.length).padStart(2, '0')}</span></div><div class="project-layout"><div class="project-visual"><figure>${p.image?`<img src="${local(p.image)}" alt="${escape(copy.alt)}" loading="lazy" width="800" height="570">`:`<div class="art" role="img" aria-label="${escape(copy.alt)}">${art(p.id)}</div>`}<figcaption>${p.image?t.actual:t.concept}</figcaption></figure><div class="project-name"><h3 id="title-${p.id}">${escape(p.name)}</h3><span aria-hidden="true">↗</span></div><ul class="tags">${copy.tags.map(tag=>`<li>${escape(tag)}</li>`).join('')}</ul></div><div class="project-copy"><h4>${heading(copy.headline)}</h4><p class="summary">${escape(copy.summary)}</p><dl>${['problem','contribution','challenge'].map(key=>`<div><dt>${t[key]}</dt><dd>${escape(copy[key])}</dd></div>`).join('')}</dl>${p.url?link(p.url,t.source):`<span class="muted source-note">${escape(copy.sourceNote || t.noSource)}</span>`}</div></div>${i<site.projects.length-1?`<a class="next" href="#${site.projects[i+1].id}">${t.next} <span aria-hidden="true">↓</span></a>`:''}</article>`}).join('')}</section>
-<section class="section skills" id="skills"><p class="eyebrow">${t.skillsLabel}</p><h2 class="section-title">${heading(t.skillsTitle)}</h2><div class="skill-grid">${t.skills.map((group,i)=>`<div class="skill-group"><span class="skill-number">0${i+1}</span><h3>${group.name}</h3><dl>${group.items.map(([name,level])=>`<div><dt>${escape(name)}</dt><dd>${escape(level)}</dd></div>`).join('')}</dl></div>`).join('')}</div><aside class="ai-note"><span aria-hidden="true">✳</span><div><h3>${t.aiTitle}</h3><p>${t.aiText}</p></div></aside></section>
-<section class="section experience" id="experience"><p class="eyebrow">${t.journeyLabel}</p><h2 class="section-title">${t.journeyTitle}</h2><div class="timeline">${t.journey.map(item=>`<article><span>${item.date}</span><div><h3>${item.name}</h3><p class="role">${item.role}</p></div><p>${item.text}</p></article>`).join('')}</div></section>
-<section class="section contact" id="contact"><p class="eyebrow">${t.contactLabel}</p><h2 class="display">${heading(t.contactTitle)}</h2><div class="contact-bottom"><p>${t.contactText}</p><div><span class="label">${t.available}</span><p>${t.dates}<br>${t.place}</p></div></div><div class="contact-links">${contactLinks}</div></section></main>
-<footer><a href="#top" class="footer-name">Florian Moallic</a><p>${t.footer}</p><a class="text-link" href="#top">${t.top} ↑</a></footer></body></html>`;
- await writeFile(path.join(out, lang==='en'?'index.html':'fr/index.html'), html);
+  const t = lang === 'fr' ? french(await read('fr.json')) : await read('en.json');
+  for (const [page, make] of [['home', home], ['night', night]]) {
+    const dir = path.join(out, route(lang, page));
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, 'index.html'), make(lang, t));
+  }
 }
+const urls = ['en', 'fr'].flatMap(l => Object.keys(pages).map(p => `${site.url}/${route(l, p)}`));
 await writeFile(path.join(out, '.nojekyll'), '');
 await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
-await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.url}/</loc></url><url><loc>${site.url}/fr/</loc></url></urlset>`);
-console.log('Built English and French static pages in dist/');
+await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc></url>`).join('')}</urlset>\n`);
+const missing = ['email', 'linkedin', 'cv'].filter(k => !site[k]);
+console.log(`Built ${urls.length} pages in dist/.${missing.length ? ` Not provided yet in content/site.json: ${missing.join(', ')}.` : ''}`);

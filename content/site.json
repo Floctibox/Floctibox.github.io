@@ -1,45 +1,10 @@
 {
   "name": "Florian Moallic",
   "url": "https://floctibox.github.io",
-  "portrait": null,
   "email": null,
   "linkedin": null,
   "cv": null,
   "github": "https://github.com/Floctibox",
-  "projects": [
-    {
-      "id": "ocr",
-      "name": "OCR Project",
-      "tags": [
-        "C",
-        "Image processing",
-        "Neural network"
-      ],
-      "url": null,
-      "image": null
-    },
-    {
-      "id": "night",
-      "name": "Night Protocol",
-      "tags": [
-        "C#",
-        "Unity 3D",
-        "Gameplay"
-      ],
-      "url": null,
-      "image": null,
-      "providedUrl": "https://github.com/Floctibox/NightProtocole"
-    },
-    {
-      "id": "sky",
-      "name": "Tonight’s Sky",
-      "tags": [
-        "HTML / CSS",
-        "JavaScript",
-        "API / 3D"
-      ],
-      "url": "https://github.com/Floctibox/Tonight-s-Sky",
-      "image": null
-    }
-  ]
+  "sky": { "repository": "https://github.com/Floctibox/Tonight-s-Sky", "drawnOn": "2026-12-22T21:00:00Z" },
+  "night": { "download": null, "trailer": null }
 }

@@ -1,175 +1,167 @@
 {
-  "meta": "Florian Moallic — Étudiant ingénieur · IA & Data",
-  "description": "Étudiant ingénieur à EPITA, je développe mes compétences en IA. Recherche de stage en Machine Learning, AI Engineering, LLM ou data en Île-de-France, de septembre 2027 à janvier 2028.",
-  "nav": [
-    "À propos",
-    "Projets",
-    "Compétences",
-    "Parcours",
-    "Contact"
-  ],
+  "meta": "Florian Moallic | À la recherche d’un stage en IA",
+  "description": "Étudiant ingénieur à EPITA, je recherche un stage en IA en Île-de-France, de septembre 2027 à janvier 2028. Trois projets : OCR, Night Protocol et Tonight’s Sky.",
   "skip": "Aller au contenu",
   "language": "Choisir la langue",
+  "home": "Florian Moallic, accueil",
+  "menu": "Navigation principale",
+  "nav": { "work": "Projets", "skills": "Compétences", "journey": "Parcours", "contact": "Contact" },
+  "hero": {
+    "who": "Florian Moallic, étudiant ingénieur à EPITA",
+    "title": "Je recherche un stage en IA.",
+    "intro": "J’aime démonter un problème difficile jusqu’à ce que ça marche. J’ai construit un lecteur d’images, un jeu d’horreur et un guide du ciel nocturne. Maintenant, je veux le faire avec l’IA, dans une vraie équipe.",
+    "facts": [["Quand", "Septembre 2027 à janvier 2028"], ["Où", "Île-de-France"], ["Domaines", "Machine learning, AI engineering, LLM, data"]],
+    "projects": "Voir mes projets",
+    "contact": "Me contacter",
+    "worlds": "Aller à un projet"
+  },
+  "work": { "title": "Trois projets, et ce que chacun m’a appris.", "intro": "Des univers différents, une même méthode : comprendre, construire, tester, recommencer." },
+  "labels": { "mine": "Ce que j’ai fait", "needed": "Compétences mobilisées", "gained": "Ce que j’en retire", "team": "Projet d’équipe", "solo": "Projet individuel, avec assistance IA" },
+  "ocr": {
+    "name": "OCR Project",
+    "lead": "Une photo de mots mêlés en entrée. La grille résolue en sortie.",
+    "mine": "J’ai travaillé sur la reconnaissance des cases et des lettres, dans la grille et dans la liste de mots. J’ai aussi participé, dans une moindre mesure, à l’entraînement du réseau de neurones.",
+    "needed": ["C", "Traitement d’image", "Réseaux de neurones", "Reconnaissance de caractères"],
+    "gained": ["Transformer des pixels bruts en données exploitables", "Voir comment un réseau apprend à lire, et où il se trompe", "Intégrer ma partie dans une chaîne où chaque étape dépend de la précédente"],
+    "stages": ["Image", "Cases", "Lettres", "Résolu"],
+    "stagesLabel": "Étapes de la reconnaissance",
+    "words": "Mots à trouver",
+    "hint": "Choisissez un mot pour le retrouver dans la grille.",
+    "alt": "Grille de mots mêlés de douze lettres sur douze. Les mots neuron, pixel, letter, image, grid et solve sont surlignés.",
+    "note": "Illustration du principe, pas une capture du programme."
+  },
+  "nightCard": {
+    "name": "Night Protocol",
+    "lead": "Un jeu d’horreur dans notre école. Un à quatre joueurs, une créature, une seule sortie.",
+    "mine": "J’ai développé la majeure partie du gameplay : déplacements, inventaire, lampe torche, digicode, disjoncteur et sortie barricadée.",
+    "needed": ["C#", "Unity 3D", "Programmation gameplay", "Git en équipe"],
+    "gained": ["Faire fonctionner de nombreux systèmes ensemble sans que l’un casse l’autre", "Tester un jeu automatiquement, pas seulement en y jouant", "Aller au bout : du premier prototype à l’installateur Windows"],
+    "enter": "Entrer dans le campus",
+    "alt": "Couloir d’école sombre éclairé par une lampe torche, avec une porte de sortie au fond."
+  },
+  "sky": {
+    "name": "Tonight’s Sky",
+    "lead": "Dites-lui où vous êtes. Il vous dit pourquoi lever les yeux.",
+    "mine": "J’ai relié météo, géolocalisation et calculs astronomiques dans une même application web, avec carte du ciel interactive, comptes et rappels par email.",
+    "needed": ["JavaScript", "React", "API REST", "Node.js et MongoDB", "Géolocalisation"],
+    "gained": ["Réunir plusieurs sources de données en une réponse claire", "Manipuler des coordonnées qui changent selon le lieu et l’heure", "Piloter des assistants IA en restant responsable du résultat"],
+    "repository": "Voir le code sur GitHub",
+    "cities": "Le ciel au-dessus de",
+    "locate": "Ma position",
+    "here": "votre position",
+    "denied": "Position indisponible. Choisissez plutôt une ville.",
+    "time": "Ce soir à 22 h, heure locale",
+    "drawn": "22 décembre 2026 à 22 h",
+    "stars": "étoiles tracées",
+    "lit": "éclairée",
+    "percent": " %",
+    "moonUp": "au-dessus de l’horizon",
+    "moonDown": "sous l’horizon",
+    "phases": ["Nouvelle lune", "Premier croissant", "Premier quartier", "Gibbeuse croissante", "Pleine lune", "Gibbeuse décroissante", "Dernier quartier", "Dernier croissant"],
+    "cardinals": ["N", "E", "S", "O"],
+    "alt": "Carte du ciel au-dessus de Paris avec les étoiles, les constellations et la Lune.",
+    "note": "Calculé dans votre navigateur pour ce portfolio. Tenez la carte au-dessus de votre tête : l’est est à gauche."
+  },
+  "next": {
+    "title": "Prochain projet : un RAG.",
+    "status": "En cours",
+    "lead": "Un modèle de langage qui ouvre ses livres avant de répondre.",
+    "text": "Je construis un système de génération augmentée par la recherche. Il cherche le bon passage dans des documents, puis s’en sert pour rédiger sa réponse.",
+    "question": "D’où vient cette réponse ?",
+    "found": "Passage trouvé",
+    "answer": "Réponse bientôt disponible",
+    "practiceTitle": "Ce que je pratique déjà pour y arriver",
+    "practice": ["Tokens et embeddings", "Recherche sémantique", "Attention, codée en NumPy", "API de LLM et streaming", "Sorties structurées", "Tool calling"],
+    "alt": "Une question est comparée à cinq passages. L’un s’allume et mène à une réponse encore masquée."
+  },
+  "skills": {
+    "title": "Mes compétences, et où je les ai utilisées.",
+    "columns": ["Compétence", "Niveau", "Utilisée dans"],
+    "rows": [
+      ["Python", "Bon niveau", [["next", "Notebooks IA"]]],
+      ["C", "Bon niveau", [["ocr", "OCR Project"]]],
+      ["C# et Unity", "Niveau correct", [["night", "Night Protocol"]]],
+      ["Machine learning et LLM", "En apprentissage", [["ocr", "OCR Project"], ["next", "RAG"]]],
+      ["Traitement d’image", "Projet d’équipe", [["ocr", "OCR Project"]]],
+      ["NumPy", "Bases", [["next", "Notebooks IA"]]],
+      ["Web : JavaScript, React, API", "Avec assistance IA", [["sky", "Tonight’s Sky"]]],
+      ["Git et GitHub", "Usage régulier", [["night", "Night Protocol"], ["sky", "Tonight’s Sky"]]],
+      ["Java", "Débutant", []]
+    ],
+    "aiTitle": "À propos de l’assistance IA",
+    "ai": "J’utilise Codex, Claude Code et Perplexity comme assistants. Ils me font gagner du temps. Ils ne remplacent pas la compréhension de ce que je livre."
+  },
+  "journey": {
+    "title": "Parcours",
+    "items": [
+      ["2024 à aujourd’hui", "EPITA, école d’ingénieurs", "Première année du cycle ingénieur (ING1)."],
+      ["Avant EPITA", "ISC La Ville du Bois", "Baccalauréat général, spécialités mathématiques et physique."],
+      ["4 mois", "Chronodrive", "Livreur."]
+    ],
+    "more": "En dehors du code : la Formule 1, le volley et les jeux de réflexion. À terme, j’aimerais travailler à l’étranger, idéalement aux États-Unis."
+  },
+  "contact": {
+    "title": "Un stage en IA à proposer ? Parlons-en.",
+    "text": "Je suis disponible de septembre 2027 à janvier 2028 en Île-de-France.",
+    "cv": "Télécharger mon CV"
+  },
+  "footer": "Conçu et développé par Florian Moallic, avec assistance IA.",
   "top": "Retour en haut",
-  "home": "Florian Moallic — accueil",
-  "eyebrow": "EPITA / Étudiant ingénieur",
-  "hero": "L’esprit curieux.<br>L’envie de construire.",
-  "intro": "Étudiant ingénieur, je construis mes compétences en IA par la programmation, les données et la résolution de problèmes.",
-  "available": "À la recherche d’un stage",
-  "dates": "Septembre 2027 — Janvier 2028",
-  "place": "Île-de-France, France",
-  "roles": "Machine Learning · AI Engineering · LLM · Data",
-  "view": "Découvrir mes projets",
-  "contactCta": "Échangeons",
-  "scroll": "Défiler pour découvrir",
-  "aboutLabel": "01 / Quelques mots",
-  "aboutTitle": "La curiosité comme moteur.<br>Apprendre en construisant.",
-  "about": [
-    "Je suis Florian, étudiant ingénieur en ING1 à EPITA, que j’ai intégrée en 2024. L’informatique et les jeux de réflexion m’accompagnent depuis longtemps : j’aime comprendre un système, tester une idée et avancer face à un problème difficile.",
-    "Aujourd’hui, je développe mes bases en IA. J’ai envie de contribuer à son évolution, avec un intérêt particulier pour l’analyse de données et les problèmes qu’elles permettent de résoudre. Mes projets relient une pratique solide de la programmation à cette ambition.",
-    "À terme, j’aspire à une carrière internationale, notamment aux États-Unis. En dehors du clavier, je suis la Formule 1 et j’aime le volley."
-  ],
-  "aboutNote": "Continuer à apprendre. Comprendre pourquoi.",
-  "workLabel": "02 / Sélection de projets",
-  "workTitle": "Des idées aux<br><em>réalisations.</em>",
-  "workIntro": "Trois projets terminés. Des défis différents. Une pratique d’ingénieur qui se construit.",
-  "concept": "Illustration conceptuelle · pas une capture du projet",
-  "actual": "Capture du projet",
-  "problem": "Le problème",
-  "contribution": "Ma contribution",
-  "challenge": "Le défi",
-  "source": "Voir le dépôt",
-  "noSource": "Dépôt non fourni",
-  "next": "Projet suivant",
-  "projectNav": "Accéder à un projet",
-  "projects": [
-    {
-      "type": "Projet d’équipe / Terminé",
-      "headline": "Des pixels<br>aux lettres.",
-      "summary": "Une image en entrée. Une grille de mots mêlés complétée en sortie.",
-      "problem": "Lire une grille et une liste de mots dans une image, puis produire une image avec la grille résolue.",
-      "contribution": "J’ai travaillé sur la reconnaissance des cases et des lettres dans la grille et dans la liste de mots. J’ai aussi participé, dans une moindre mesure, à l’entraînement du réseau de neurones.",
-      "challenge": "Reconnaître les lettres de façon fiable après l’extraction de la grille.",
-      "alt": "Grille de lettres conceptuelle avec un mot surligné et un schéma de reconnaissance d’une lettre.",
-      "tags": [
-        "C",
-        "Traitement d’image",
-        "Réseau de neurones"
-      ]
-    },
-    {
-      "type": "Projet d’équipe / Terminé",
-      "headline": "Créer les systèmes.<br>Survivre à la nuit.",
-      "summary": "Un jeu d’horreur solo et multijoueur dans le campus d’EPITA.",
-      "problem": "S’échapper du campus en cherchant des objets et en évitant une entité, seul ou à plusieurs.",
-      "contribution": "J’ai réalisé une grande partie du jeu : déplacements, inventaire, collecte et dépose d’objets, lampe torche, codes, apparition d’objets et interactions de progression.",
-      "challenge": "Intégrer tous ces systèmes dans une expérience de jeu cohérente.",
-      "alt": "Couloir de campus sombre et conceptuel, avec une porte bordeaux et un faisceau lumineux.",
-      "tags": [
-        "C#",
-        "Unity 3D",
-        "Gameplay"
-      ],
-      "sourceNote": "Dépôt non accessible publiquement"
-    },
-    {
-      "type": "Projet individuel / Terminé",
-      "headline": "Un autre regard.<br>Sur le même ciel.",
-      "summary": "Un guide du ciel nocturne adapté à la localisation, développé avec une assistance IA déclarée.",
-      "problem": "Réunir météo, pollution lumineuse, position et phase de la Lune, coordonnées, étoiles et constellations visibles, événements à venir et vue 3D des constellations environnantes.",
-      "contribution": "J’ai développé ce site individuel avec une assistance IA, en reliant données astronomiques, API, géolocalisation et visualisation 3D.",
-      "challenge": "Gérer la localisation et les calculs dépendant de la position de l’observateur.",
-      "alt": "Carte stellaire conceptuelle avec étoiles reliées, cercles orbitaux et croissant de Lune.",
-      "tags": [
-        "HTML / CSS",
-        "JavaScript",
-        "API / 3D"
-      ]
-    }
-  ],
-  "skillsLabel": "03 / Compétences techniques",
-  "skillsTitle": "Des bases solides.<br><em>Encore tant à explorer.</em>",
-  "skills": [
-    {
-      "name": "Programmation",
-      "items": [
-        [
-          "Python / C",
-          "Bon niveau"
-        ],
-        [
-          "C#",
-          "Niveau correct"
-        ],
-        [
-          "Java",
-          "Débutant"
-        ]
-      ]
-    },
-    {
-      "name": "IA & données",
-      "items": [
-        [
-          "NumPy",
-          "Bases"
-        ],
-        [
-          "Reconnaissance de caractères",
-          "Expérience en projet d’équipe"
-        ],
-        [
-          "Machine Learning / LLM",
-          "Domaines d’apprentissage"
-        ]
-      ]
-    },
-    {
-      "name": "Web & outils",
-      "items": [
-        [
-          "HTML / CSS",
-          "Pratique"
-        ],
-        [
-          "Git / GitHub",
-          "Gestion de versions"
-        ],
-        [
-          "VS Code / Vim",
-          "Outils de développement"
-        ]
-      ]
-    }
-  ],
-  "aiTitle": "L’assistance IA, en toute transparence.",
-  "aiText": "J’utilise Codex, Claude Code et Perplexity comme assistants. Ils m’accompagnent dans mon travail, sans remplacer la compréhension technique ni constituer des compétences déjà acquises. Tonight’s Sky a été développé avec une assistance IA.",
-  "journeyLabel": "04 / Expérience & formation",
-  "journeyTitle": "Le chemin parcouru.",
-  "journey": [
-    {
-      "date": "2024 — Aujourd’hui",
-      "name": "EPITA",
-      "role": "Étudiant ingénieur · ING1",
-      "text": "Acquisition de bases en informatique, programmation et ingénierie à travers les cours et les projets pratiques."
-    },
-    {
-      "date": "Avant EPITA",
-      "name": "ISC La Ville du Bois",
-      "role": "Baccalauréat général",
-      "text": "Spécialités mathématiques et physique."
-    },
-    {
-      "date": "4 mois",
-      "name": "Chronodrive",
-      "role": "Livreur",
-      "text": "Quatre mois d’expérience professionnelle dans un rôle de livraison."
-    }
-  ],
-  "contactLabel": "05 / Et maintenant",
-  "contactTitle": "Construisons<br><em>la suite.</em>",
-  "contactText": "Vous cherchez un étudiant ingénieur qui aime programmer, poser des questions et progresser en IA ? Parlons-en.",
-  "cv": "Télécharger le CV",
-  "portraitAlt": "Portrait de Florian Moallic",
-  "footer": "Né de la curiosité. Pensé pour évoluer."
+  "night": {
+    "meta": "Night Protocol | Un jeu d’horreur de Florian Moallic et son équipe",
+    "description": "Night Protocol, un jeu d’horreur coopératif à la première personne créé avec Unity, de un à quatre joueurs. Le jeu, ce que Florian Moallic a développé et les compétences associées.",
+    "back": "Portfolio",
+    "nav": { "play": "Jouer", "creature": "La créature", "built": "Ma contribution" },
+    "tagline": "Vous êtes enfermé dans l’école. La nuit tombe. Quelque chose vient de se réveiller.",
+    "mission": "Trouvez les quatre papiers. Chacun cache un chiffre du code de sortie.",
+    "move": "Déplacez la lampe avec la souris ou le doigt.",
+    "paper": "Ramasser le papier",
+    "found": "papiers trouvés",
+    "lights": "Allumer",
+    "dark": "Éteindre",
+    "again": "Rejouer",
+    "out": "La porte est ouverte. Courez.",
+    "outText": "C’était la version web. Dans le vrai jeu, elle vous entend.",
+    "sceneAlt": "Couloir d’école sombre avec une porte de sortie au fond.",
+    "gameTitle": "Une nuit en six moments",
+    "game": [
+      ["Explorer tant qu’il fait jour", "Trouver la lampe, les piles et tout ce qui peut servir."],
+      ["La nuit tombe", "Quand tout le monde est en salle des machines, l’horloge passe de 18 h à 22 h."],
+      ["Rétablir le courant", "Le disjoncteur est au sous-sol."],
+      ["Trouver le code", "Quatre papiers cachés, quatre chiffres, une porte verrouillée."],
+      ["Affronter la barricade", "La créature cloue la sortie, crie, et vous laisse dix secondes pour fuir."],
+      ["Retirer les clous et s’échapper", "Chaque clou fait du bruit. Chaque bruit la fait revenir."]
+    ],
+    "creatureTitle": "Elle écoute avant de regarder.",
+    "creatureText": "Ce sont les vraies distances du jeu. Placez-vous derrière elle et voyez jusqu’où vous pouvez approcher.",
+    "gait": "Votre allure",
+    "gaits": ["Courir", "Marcher", "Accroupi"],
+    "distance": "Distance",
+    "verdicts": { "near": "Trop près. À moins de 4 mètres, elle vous perçoit tout autour d’elle.", "heard": "Elle vous a entendu.", "safe": "Elle ne sait pas que vous êtes là." },
+    "sight": "vue : 35 m",
+    "creatureAlt": "Vue de dessus de la créature : un cône de vision de 150 degrés sur 35 mètres, et des cercles d’écoute de 6 et 16 mètres.",
+    "builtTitle": "Ce que j’ai développé, et la compétence derrière",
+    "builtIntro": "Night Protocol est un projet à quatre. Voici les parties sur lesquelles j’ai travaillé.",
+    "built": [
+      ["Déplacements, caméra et endurance", "Programmation temps réel en C#"],
+      ["Inventaire, ramassage et dépôt d’objets", "Structures de données et état du jeu"],
+      ["Lampe torche et piles", "Gérer une ressource, donner un retour clair"],
+      ["Papiers, digicode et objets placés au hasard", "Une logique d’énigme qui change à chaque partie"],
+      ["Disjoncteur, quêtes et barricade", "Relier des systèmes séparés en une progression"],
+      ["Version finale de décembre 2026", "Tests automatisés, corrections et installateur"]
+    ],
+    "figures": [["56", "scénarios de jeu automatisés"], ["4", "personnages jouables"], ["1 à 4", "joueurs, en ligne ou en local"]],
+    "teamTitle": "Réalisé avec mon équipe",
+    "team": "Mes coéquipiers ont travaillé sur le multijoueur, les premières versions de l’IA de la créature, les menus, les animations et une grande partie du campus.",
+    "gainedTitle": "Ce que j’en retire",
+    "gained": ["Un bug est rarement là où il apparaît. J’ai appris à le remonter à travers les systèmes.", "À quatre dans un même projet Unity, il faut décider qui touche à quoi.", "Un jeu fini demande bien plus qu’un prototype qui marche."],
+    "playTitle": "Jouer à Night Protocol",
+    "playSoon": "Le téléchargement public n’est pas encore en ligne. Envie d’essayer le jeu ou de voir le code ? Demandez-moi.",
+    "ask": "Demander l’accès",
+    "download": "Télécharger pour Windows",
+    "specs": [["Plateforme", "Windows"], ["Joueurs", "1 à 4"], ["En ligne", "Rejoindre avec un code à 6 caractères"], ["Créé avec", "Unity 2022.3, C#, Mirror"]],
+    "controlsTitle": "Commandes",
+    "controls": [["Z Q S D", "Se déplacer"], ["Maj", "Courir"], ["Ctrl", "S’accroupir, sans bruit"], ["E", "Interagir"], ["F", "Lampe torche"], ["I", "Inventaire"]],
+    "nextProject": "Projet suivant : Tonight’s Sky"
+  }
 }
