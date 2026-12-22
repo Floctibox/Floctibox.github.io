@@ -1,0 +1,175 @@
+{
+  "meta": "Florian Moallic — Étudiant ingénieur · IA & Data",
+  "description": "Étudiant ingénieur à EPITA, je développe mes compétences en IA. Recherche de stage en Machine Learning, AI Engineering, LLM ou data en Île-de-France, de septembre 2027 à janvier 2028.",
+  "nav": [
+    "À propos",
+    "Projets",
+    "Compétences",
+    "Parcours",
+    "Contact"
+  ],
+  "skip": "Aller au contenu",
+  "language": "Choisir la langue",
+  "top": "Retour en haut",
+  "home": "Florian Moallic — accueil",
+  "eyebrow": "EPITA / Étudiant ingénieur",
+  "hero": "L’esprit curieux.<br>L’envie de construire.",
+  "intro": "Étudiant ingénieur, je construis mes compétences en IA par la programmation, les données et la résolution de problèmes.",
+  "available": "À la recherche d’un stage",
+  "dates": "Septembre 2027 — Janvier 2028",
+  "place": "Île-de-France, France",
+  "roles": "Machine Learning · AI Engineering · LLM · Data",
+  "view": "Découvrir mes projets",
+  "contactCta": "Échangeons",
+  "scroll": "Défiler pour découvrir",
+  "aboutLabel": "01 / Quelques mots",
+  "aboutTitle": "La curiosité comme moteur.<br>Apprendre en construisant.",
+  "about": [
+    "Je suis Florian, étudiant ingénieur en ING1 à EPITA, que j’ai intégrée en 2024. L’informatique et les jeux de réflexion m’accompagnent depuis longtemps : j’aime comprendre un système, tester une idée et avancer face à un problème difficile.",
+    "Aujourd’hui, je développe mes bases en IA. J’ai envie de contribuer à son évolution, avec un intérêt particulier pour l’analyse de données et les problèmes qu’elles permettent de résoudre. Mes projets relient une pratique solide de la programmation à cette ambition.",
+    "À terme, j’aspire à une carrière internationale, notamment aux États-Unis. En dehors du clavier, je suis la Formule 1 et j’aime le volley."
+  ],
+  "aboutNote": "Continuer à apprendre. Comprendre pourquoi.",
+  "workLabel": "02 / Sélection de projets",
+  "workTitle": "Des idées aux<br><em>réalisations.</em>",
+  "workIntro": "Trois projets terminés. Des défis différents. Une pratique d’ingénieur qui se construit.",
+  "concept": "Illustration conceptuelle · pas une capture du projet",
+  "actual": "Capture du projet",
+  "problem": "Le problème",
+  "contribution": "Ma contribution",
+  "challenge": "Le défi",
+  "source": "Voir le dépôt",
+  "noSource": "Dépôt non fourni",
+  "next": "Projet suivant",
+  "projectNav": "Accéder à un projet",
+  "projects": [
+    {
+      "type": "Projet d’équipe / Terminé",
+      "headline": "Des pixels<br>aux lettres.",
+      "summary": "Une image en entrée. Une grille de mots mêlés complétée en sortie.",
+      "problem": "Lire une grille et une liste de mots dans une image, puis produire une image avec la grille résolue.",
+      "contribution": "J’ai travaillé sur la reconnaissance des cases et des lettres dans la grille et dans la liste de mots. J’ai aussi participé, dans une moindre mesure, à l’entraînement du réseau de neurones.",
+      "challenge": "Reconnaître les lettres de façon fiable après l’extraction de la grille.",
+      "alt": "Grille de lettres conceptuelle avec un mot surligné et un schéma de reconnaissance d’une lettre.",
+      "tags": [
+        "C",
+        "Traitement d’image",
+        "Réseau de neurones"
+      ]
+    },
+    {
+      "type": "Projet d’équipe / Terminé",
+      "headline": "Créer les systèmes.<br>Survivre à la nuit.",
+      "summary": "Un jeu d’horreur solo et multijoueur dans le campus d’EPITA.",
+      "problem": "S’échapper du campus en cherchant des objets et en évitant une entité, seul ou à plusieurs.",
+      "contribution": "J’ai réalisé une grande partie du jeu : déplacements, inventaire, collecte et dépose d’objets, lampe torche, codes, apparition d’objets et interactions de progression.",
+      "challenge": "Intégrer tous ces systèmes dans une expérience de jeu cohérente.",
+      "alt": "Couloir de campus sombre et conceptuel, avec une porte bordeaux et un faisceau lumineux.",
+      "tags": [
+        "C#",
+        "Unity 3D",
+        "Gameplay"
+      ],
+      "sourceNote": "Dépôt non accessible publiquement"
+    },
+    {
+      "type": "Projet individuel / Terminé",
+      "headline": "Un autre regard.<br>Sur le même ciel.",
+      "summary": "Un guide du ciel nocturne adapté à la localisation, développé avec une assistance IA déclarée.",
+      "problem": "Réunir météo, pollution lumineuse, position et phase de la Lune, coordonnées, étoiles et constellations visibles, événements à venir et vue 3D des constellations environnantes.",
+      "contribution": "J’ai développé ce site individuel avec une assistance IA, en reliant données astronomiques, API, géolocalisation et visualisation 3D.",
+      "challenge": "Gérer la localisation et les calculs dépendant de la position de l’observateur.",
+      "alt": "Carte stellaire conceptuelle avec étoiles reliées, cercles orbitaux et croissant de Lune.",
+      "tags": [
+        "HTML / CSS",
+        "JavaScript",
+        "API / 3D"
+      ]
+    }
+  ],
+  "skillsLabel": "03 / Compétences techniques",
+  "skillsTitle": "Des bases solides.<br><em>Encore tant à explorer.</em>",
+  "skills": [
+    {
+      "name": "Programmation",
+      "items": [
+        [
+          "Python / C",
+          "Bon niveau"
+        ],
+        [
+          "C#",
+          "Niveau correct"
+        ],
+        [
+          "Java",
+          "Débutant"
+        ]
+      ]
+    },
+    {
+      "name": "IA & données",
+      "items": [
+        [
+          "NumPy",
+          "Bases"
+        ],
+        [
+          "Reconnaissance de caractères",
+          "Expérience en projet d’équipe"
+        ],
+        [
+          "Machine Learning / LLM",
+          "Domaines d’apprentissage"
+        ]
+      ]
+    },
+    {
+      "name": "Web & outils",
+      "items": [
+        [
+          "HTML / CSS",
+          "Pratique"
+        ],
+        [
+          "Git / GitHub",
+          "Gestion de versions"
+        ],
+        [
+          "VS Code / Vim",
+          "Outils de développement"
+        ]
+      ]
+    }
+  ],
+  "aiTitle": "L’assistance IA, en toute transparence.",
+  "aiText": "J’utilise Codex, Claude Code et Perplexity comme assistants. Ils m’accompagnent dans mon travail, sans remplacer la compréhension technique ni constituer des compétences déjà acquises. Tonight’s Sky a été développé avec une assistance IA.",
+  "journeyLabel": "04 / Expérience & formation",
+  "journeyTitle": "Le chemin parcouru.",
+  "journey": [
+    {
+      "date": "2024 — Aujourd’hui",
+      "name": "EPITA",
+      "role": "Étudiant ingénieur · ING1",
+      "text": "Acquisition de bases en informatique, programmation et ingénierie à travers les cours et les projets pratiques."
+    },
+    {
+      "date": "Avant EPITA",
+      "name": "ISC La Ville du Bois",
+      "role": "Baccalauréat général",
+      "text": "Spécialités mathématiques et physique."
+    },
+    {
+      "date": "4 mois",
+      "name": "Chronodrive",
+      "role": "Livreur",
+      "text": "Quatre mois d’expérience professionnelle dans un rôle de livraison."
+    }
+  ],
+  "contactLabel": "05 / Et maintenant",
+  "contactTitle": "Construisons<br><em>la suite.</em>",
+  "contactText": "Vous cherchez un étudiant ingénieur qui aime programmer, poser des questions et progresser en IA ? Parlons-en.",
+  "cv": "Télécharger le CV",
+  "portraitAlt": "Portrait de Florian Moallic",
+  "footer": "Né de la curiosité. Pensé pour évoluer."
+}

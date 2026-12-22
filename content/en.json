@@ -1,0 +1,175 @@
+{
+  "meta": "Florian Moallic — Engineering student · AI & Data",
+  "description": "EPITA engineering student building skills in AI. Seeking a Machine Learning, AI Engineering, LLM or data internship in Île-de-France, September 2027–January 2028.",
+  "nav": [
+    "About",
+    "Work",
+    "Skills",
+    "Experience",
+    "Contact"
+  ],
+  "skip": "Skip to content",
+  "language": "Choose language",
+  "top": "Back to top",
+  "home": "Florian Moallic — home",
+  "eyebrow": "EPITA / Engineering student",
+  "hero": "A curious mind.<br>A builder at heart.",
+  "intro": "Engineering student, building my skills in AI through programming, data and problems worth solving.",
+  "available": "Seeking an internship",
+  "dates": "September 2027 — January 2028",
+  "place": "Île-de-France, France",
+  "roles": "Machine Learning · AI Engineering · LLM · Data",
+  "view": "Explore my work",
+  "contactCta": "Let’s connect",
+  "scroll": "Scroll to discover",
+  "aboutLabel": "01 / A little context",
+  "aboutTitle": "Driven by curiosity.<br>Learning by building.",
+  "about": [
+    "I’m Florian, an ING1 engineering student at EPITA, which I joined in 2024. Programming and thinking games have long been part of my life: I enjoy understanding a system, testing an idea and working my way through a difficult problem.",
+    "Today, I’m developing my foundations in AI. I want to contribute to how it evolves, with a particular interest in data analysis and the challenges hidden inside real data. My projects connect a solid programming practice with that ambition.",
+    "Looking ahead, I hope to build an international career, particularly in the United States. Away from the keyboard, I follow Formula 1 and enjoy volleyball."
+  ],
+  "aboutNote": "Always learning. Always asking why.",
+  "workLabel": "02 / Selected work",
+  "workTitle": "Ideas into<br><em>working things.</em>",
+  "workIntro": "Three completed projects. Different challenges. A growing engineering practice.",
+  "concept": "Concept illustration · not a project screenshot",
+  "actual": "Project screenshot",
+  "problem": "The problem",
+  "contribution": "What I built",
+  "challenge": "The challenge",
+  "source": "View repository",
+  "noSource": "Repository not provided",
+  "next": "Next project",
+  "projectNav": "Jump to a project",
+  "projects": [
+    {
+      "type": "Team project / Completed",
+      "headline": "From pixels<br>to letters.",
+      "summary": "An image goes in. A completed word-search grid comes out.",
+      "problem": "Read a grid and a word list from an image, then produce an image with the solved grid.",
+      "contribution": "I worked on recognising cells and letters in both the grid and the word list. I also contributed, to a smaller extent, to training the neural network.",
+      "challenge": "Recognising letters reliably after extracting the grid.",
+      "alt": "Conceptual letter grid with a highlighted word and a letter recognition diagram.",
+      "tags": [
+        "C",
+        "Image processing",
+        "Neural network"
+      ]
+    },
+    {
+      "type": "Team project / Completed",
+      "headline": "Build the systems.<br>Survive the night.",
+      "summary": "A solo and multiplayer horror game set on EPITA’s campus.",
+      "problem": "Escape the campus by finding objects and avoiding an entity, alone or with other players.",
+      "contribution": "I built a large part of the game: movement, inventory, picking up and dropping objects, flashlight behaviour, codes, item spawning and progression interactions.",
+      "challenge": "Integrating these systems into a coherent gameplay experience.",
+      "alt": "Conceptual dark campus corridor with a burgundy door and a beam of light.",
+      "tags": [
+        "C#",
+        "Unity 3D",
+        "Gameplay"
+      ],
+      "sourceNote": "Repository not publicly accessible"
+    },
+    {
+      "type": "Individual project / Completed",
+      "headline": "A different view.<br>Of the same sky.",
+      "summary": "A location-aware guide to the night sky, built with openly acknowledged AI assistance.",
+      "problem": "Bring together weather, light pollution, Moon position and phase, coordinates, visible stars and constellations, upcoming events and a 3D view of surrounding constellations.",
+      "contribution": "I developed this individual website with AI assistance, connecting astronomical data, APIs, geolocation and 3D visualisation.",
+      "challenge": "Handling geolocation and calculations that depend on the observer’s position.",
+      "alt": "Conceptual star map with linked stars, orbital circles and a crescent Moon.",
+      "tags": [
+        "HTML / CSS",
+        "JavaScript",
+        "API / 3D"
+      ]
+    }
+  ],
+  "skillsLabel": "03 / Technical skills",
+  "skillsTitle": "A solid foundation.<br><em>A lot left to explore.</em>",
+  "skills": [
+    {
+      "name": "Programming",
+      "items": [
+        [
+          "Python / C",
+          "Good working proficiency"
+        ],
+        [
+          "C#",
+          "Working knowledge"
+        ],
+        [
+          "Java",
+          "Beginner"
+        ]
+      ]
+    },
+    {
+      "name": "AI & data",
+      "items": [
+        [
+          "NumPy",
+          "Foundational knowledge"
+        ],
+        [
+          "Character recognition",
+          "Team project experience"
+        ],
+        [
+          "Machine Learning / LLM",
+          "Areas I’m learning"
+        ]
+      ]
+    },
+    {
+      "name": "Web & tools",
+      "items": [
+        [
+          "HTML / CSS",
+          "Practical experience"
+        ],
+        [
+          "Git / GitHub",
+          "Version control"
+        ],
+        [
+          "VS Code / Vim",
+          "Development tools"
+        ]
+      ]
+    }
+  ],
+  "aiTitle": "AI-assisted, transparently.",
+  "aiText": "I use Codex, Claude Code and Perplexity as assistants. These tools support my workflow; they do not replace technical understanding or represent skills I have already mastered. Tonight’s Sky was developed with AI assistance.",
+  "journeyLabel": "04 / Experience & education",
+  "journeyTitle": "The path so far.",
+  "journey": [
+    {
+      "date": "2024 — Present",
+      "name": "EPITA",
+      "role": "Engineering student · ING1",
+      "text": "Building a foundation in computer science, programming and engineering through coursework and practical projects."
+    },
+    {
+      "date": "Before EPITA",
+      "name": "ISC La Ville du Bois",
+      "role": "French general baccalaureate",
+      "text": "Specialisations in mathematics and physics."
+    },
+    {
+      "date": "4 months",
+      "name": "Chronodrive",
+      "role": "Delivery worker",
+      "text": "Four months of professional experience in a delivery role."
+    }
+  ],
+  "contactLabel": "05 / What comes next",
+  "contactTitle": "Let’s build<br><em>what’s next.</em>",
+  "contactText": "Looking for an engineering student who enjoys programming, asks questions and wants to grow in AI? I’d love to talk.",
+  "cv": "Download CV",
+  "portraitAlt": "Portrait of Florian Moallic",
+  "footer": "Built with curiosity. Designed to keep evolving."
+}
